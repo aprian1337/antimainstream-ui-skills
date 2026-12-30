@@ -276,6 +276,10 @@ test("every reference in the library is complete and has a source", () => {
     for (const field of ["look", "build", "type", "motion", "family"]) assert.ok(w[field], `${w.id}: ${field}`);
   }
   for (const p of products) assert.match(p.source, /^@?[\w./-]+@\d+\.\d+\.\d+/, `${p.id}: no pinned package`);
+  const wild = load("wild");
+  assert.ok(wild.length >= 2000);
+  assert.equal(new Set([...ids, ...wild.map((w) => w.id)]).size, ids.length + wild.length, "a wild id is used twice");
+  for (const w of wild) assert.ok(w.name && w.kind && w.source.startsWith("https://en.wikipedia.org/wiki/"), w.id);
   for (const k of kinds) {
     for (const id of k.worlds) assert.ok(worlds.some((w) => w.id === id), `${k.id}: no world ${id}`);
     for (const id of k.products) assert.ok(products.some((p) => p.id === id), `${k.id}: no product ${id}`);
@@ -293,6 +297,7 @@ test("a brief knows the product and gives different directions, every time", asy
       const brief = JSON.parse(stdout);
       assert.equal(brief.kind.id, kind, request);
       assert.equal(brief.directions.length, 3);
+      assert.equal(new Set(brief.sparks.map((s) => s.kind)).size, 3, `${request}: wild leads`);
       assert.equal(new Set(brief.directions.map((d) => d.world.family)).size, 3, `${request}: same family twice`);
       const hues = brief.directions.map((d) => d.colors.hue).filter((h) => h !== null);
       for (const [i, a] of hues.entries()) for (const b of hues.slice(i + 1)) {

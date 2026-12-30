@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const folder = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../library");
-const sets = ["kinds", "worlds", "products", "compositions", "fonts", "twists", "galleries"];
+const sets = ["kinds", "worlds", "products", "compositions", "fonts", "twists", "galleries", "wild"];
 const lib = Object.fromEntries(sets.map((name) => [name, JSON.parse(readFileSync(path.join(folder, `${name}.json`), "utf8"))]));
 
 const help = `Usage:
@@ -23,6 +23,7 @@ const help = `Usage:
 brief    What everybody does for this kind of product, and directions that differ in world, layout, color and type.
          Run it again for new ones: what you have seen is kept in .ui/library-log.json and not repeated.
 search   Find references by meaning: a mood, an object, an industry, a problem.
+         Add --in wild for thousands of further things known by name, kind and link only.
 show     Everything about one reference, with its source.`;
 
 function fail(message) {
@@ -183,11 +184,19 @@ function brief(request, { directions = 3, seed = `${Date.now()}${Math.random()}`
     result.push({ distance, why, world, layout, twist, product, display, text, colors });
   }
 
+  // A few leads nobody has described, so the agent has to go and look for itself.
+  const sparks = [];
+  for (let i = 0; i < 3; i++) {
+    const spark = take(lib.wild.filter((w) => !sparks.some((s) => s.kind === w.kind)));
+    sparks.push(spark);
+    ids.push(spark.id);
+  }
+
   if (logFile !== "none") {
     mkdirSync(path.dirname(path.resolve(logFile)), { recursive: true });
     writeFileSync(logFile, JSON.stringify([...log, { request, seed, ids }], null, 1) + "\n");
   }
-  return { request, seed, kind, loose, second, directions: result, galleries: lib.galleries.filter((g) => g.url.includes("{q}")).map((g) => ({ ...g, url: g.url.replace("{q}", encodeURIComponent(kind?.name.split(",")[0].toLowerCase() ?? request)) })) };
+  return { request, seed, kind, loose, second, directions: result, sparks, galleries: lib.galleries.filter((g) => g.url.includes("{q}")).map((g) => ({ ...g, url: g.url.replace("{q}", encodeURIComponent(kind?.name.split(",")[0].toLowerCase() ?? request)) })) };
 }
 
 const swatch = (c) => `${c.name} \`${c.hex}\``;
@@ -214,6 +223,9 @@ function briefText(b) {
       `- **Behave like ${d.product.name}:** ${d.product.lesson}.`,
       `- **Look at the real one:** ${d.world.source}`);
   });
+  out.push("", "## Wild leads", "",
+    "Only a name and a link. Open one before using it, and look for what it could teach about layout, marks, color or movement.", "",
+    ...b.sparks.map((s) => `- ${s.name} (${s.kind}): ${s.source}`));
   out.push("", "## Before you choose", "",
     "Everything above is a suggestion. Change the accent, the palette, the fonts, the layout or the motion, or drop all three directions for a better idea of your own or a site you found anywhere on the internet.", "",
     "1. For each direction, finish this sentence with facts from the product: \"In this world the ___ is our ___.\" If you cannot fill it twice, drop the direction.",
@@ -234,6 +246,7 @@ function entryText(item, set) {
     if (text) lines.push(`- **${key}:** ${text}`);
   }
   if (set === "worlds") lines.push("- Colors are approximate.");
+  if (set === "wild") lines.push("- Only a name and a link. Open it before you use it.");
   if (set === "products") lines.push(`- Colors are exact, from that version of the package: https://www.npmjs.com/package/${item.source.replace(/@([^@]+)$/, "/v/$1")}`);
   return lines.join("\n");
 }
