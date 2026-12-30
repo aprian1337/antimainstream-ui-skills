@@ -502,9 +502,11 @@ export function pendingReveals() {
       return other !== el && +getComputedStyle(other).opacity > 0.9 && Math.abs(r.top - at.top) < at.height / 2 && Math.abs(r.left - at.left) < at.width / 2;
     });
   };
+  // An animation that runs by the clock ends without a scroll. On a slow computer it may still be running now.
+  const running = (el) => el.getAnimations().some((a) => a.timeline === document.timeline && a.playState === "running");
   return [...document.querySelectorAll("body *")].filter((el) => {
     const s = getComputedStyle(el);
-    return ui.shown(el) && el.getBoundingClientRect().top > innerHeight && +s.opacity < 0.1 && (s.transform !== "none" || s.translate !== "none") && el.getBoundingClientRect().height > 40 && !stacked(el);
+    return ui.shown(el) && el.getBoundingClientRect().top > innerHeight && +s.opacity < 0.1 && (s.transform !== "none" || s.translate !== "none") && el.getBoundingClientRect().height > 40 && !stacked(el) && !running(el);
   }).length;
 }
 

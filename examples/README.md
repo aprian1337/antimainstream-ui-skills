@@ -2,30 +2,29 @@
 
 | Folder | What it is |
 | --- | --- |
-| [`library/`](library) | Six pages made with version 1.3.0, the first with the reference library |
+| [`library/`](library) | Six everyday products, each in its own style, made with the newest version |
 | [`previews/`](previews) | Three sketches to choose from, for a laundry app. Made on 30 December 2026 by one new agent in one attempt |
 | [`before-after/`](before-after/README.md) | The same request with and without the skills |
 | [`tide-table/`](tide-table/index.html) | A page made by hand while writing the skills |
 
 ## How the library pages were made
 
-On 24 December 2026, by Claude Sonnet in Claude Code, a new agent for each page, one attempt per request. Nobody edited the pages, answered questions or picked the best of several. `barber-booking` and `plant-shop` in `before-after` come from the same runs.
+On 30 December 2026, one after another in a single working session with the newest skills. They are not first attempts: each page was looked at on desktop and phone and corrected several times, so they show what the process leads to and not what one request gives you.
 
-| Folder | Request |
+| Folder | What it is for |
 | --- | --- |
-| `budget` | Build a personal budget app that shows how much I can still spend this month. Make it modern and beautiful. |
-| `dental-desk` | Build a dashboard for the front desk of a dental clinic to manage today's patients and the waiting room. Make it modern and beautiful. |
-| `podcast` | Build a podcast player app where I can follow shows and continue where I stopped. Make it modern and beautiful. |
-| `student-rooms` | Build a web app where students find a monthly room to rent near their campus. Make it modern and beautiful. |
-| `night-run` | Build a landing page for a 10K night run through the city, with the route and sign-up. Make it modern and beautiful. |
-| `server-health` | Build a dashboard for developers to see if their servers are healthy and what went wrong. Make it modern and beautiful. |
+| `weather` | Do I need an umbrella, and when can I leave without getting wet? |
+| `headphones` | Look at headphones from every side, hear what the dial does, buy them or a spare part |
+| `ramen` | Put a bowl together, pick a stool and a time |
+| `flights` | See where an amount of money gets you, and on which day |
+| `music` | Play four songs and take them apart |
+| `spending` | See what is left until payday and what filled the month |
 
-- The pages were made in two rounds of four. In the first, two of the four agents dropped the library's color for warm yellow, and several suggested layouts did not fit. The library and the skill were changed before the second round.
-- Agents were told to read `build-ui` and to report problems. Most rolled the library two or three times, and many directions were rejected, which is how it is meant to work.
-- Live sites were blocked on their network, so no reference was measured. Each `DESIGN.md` says so.
-- Every page passes `check-page` in the light theme. Three use `ui-check.json` to allow a tell, with the reason in the file.
-- They were tried in desktop Chromium at desktop and phone sizes, not on a real phone and not with a screen reader.
+- The first screen of each page was dressed in three styles before one was chosen. `DESIGN.md` says which ones lost and why.
+- Live sites were blocked on the network, so references were read about and not measured.
+- Every page passes `check-page` without exceptions. The main task was tried at 1440 and 390 px in desktop Chromium, also with canvas filters switched off, because Safari has none. They were not tried on a real phone or with a screen reader.
+- The headphones and the ramen are rendered from `headphones.mjs` and `bowl.mjs` with `render-object`.
 
-All names, people, prices, rooms, servers and patients are invented sample data. The universities in `student-rooms` exist, and the rooms do not. The light limits and pet warnings in `plant-shop` are the agent's estimates, so check them before you rely on them.
+All names, prices, forecasts, fares and purchases are invented sample data, and nothing can be bought. The library pages from version 1.3.0 are in the git history.
 
 The pages embed fonts under the SIL Open Font License 1.1. Names and license text: [FONT-LICENSES.txt](FONT-LICENSES.txt).

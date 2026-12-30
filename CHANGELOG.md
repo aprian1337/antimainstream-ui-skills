@@ -13,6 +13,8 @@
 - `check-page` and `scan-source` no longer fail a page for matters of taste. They ask about them (`style`), and report `average-look` when four or more come together.
 - `preview-options` writes next to the files when they are in a folder inside `.ui/`, and uses file names when titles repeat.
 - Three new before and after pairs and new previews for the laundry app, all made by fresh agents.
+- Six new library pages: weather, headphones, ramen, flights, music and spending. They replace the six from 1.3.0.
+- `check-page` no longer takes an entrance animation that is still running on a slow machine for content that waits for scrolling.
 - `build-ui` first asks whether you want to choose from previews or go with its recommendation. Previews are at least three sketches you can try, shown before any real code, with "none of these" as an answer.
 - New script `preview-options` puts the sketches in one picture (desktop and phone) and in one page, and reports broken or lookalike options.
 - References are suggestions. The agent chooses fonts, accent, palette, layout and motion itself, from anywhere, and may drop any reference or the whole library when it does not fit. References can be any site on the internet.

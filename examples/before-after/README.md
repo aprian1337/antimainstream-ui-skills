@@ -30,7 +30,7 @@ Forecasts, bookings, prices, sales and places are invented sample data. The star
 ## The other four, 24 December 2026
 
 - Claude Sonnet in Claude Code, a new agent for each page.
-- `barber-booking` and `plant-shop` use version 1.3.0, with the reference library. All four pages are first attempts, and the only ones. More in [examples](../README.md).
+- `barber-booking` and `plant-shop` use version 1.3.0, with the reference library. All four pages are first attempts, and the only ones.
 - Of the older two pairs, both "without" pages and the coffee "with" page are first attempts, and the only ones.
 - The gym "with" page was made again. The first one was correct but gray and dull. The skills were changed after each round, with two new agents per round and the same request: more color (blue every time), no default blue (green, but only text and boxes), and then the `make-ui-images` skill. That makes ten more runs. This page is the better of the last two.
 - The only difference in the instructions: the "with" agents were told to read `build-ui` and to report problems with the skills.

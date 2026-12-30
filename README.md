@@ -60,18 +60,27 @@ The style is the agent's own choice, from anywhere on the internet. Before it bu
 
 ## More examples
 
-Six requests made with version 1.3.0, one attempt each, none of them edited. That version pushed harder for unusual directions than the current one:
+Six things people open every day, each in a style of its own, made with the newest version of the skills:
 
-![A yellow budget app with a till roll that gets thinner, a violet night run with a city map, a teal podcast player shaped like a cassette, a server dashboard where failing servers shake like a seismograph, a dental front desk drawn as a floor plan, and a red room finder with a key](docs/library-six.jpg)
+![A wet window over a city at night that says "Umbrella from 3 to 6", orange headphones on pink, a ramen bowl on a yellow sunburst, a globe with fares, a player filled with poured pink metal, and purchases as glossy balls under "$500 left for 9 days"](docs/library-six.jpg)
 
-| Request | The idea it found | Open |
+| Page | The idea | Open |
 | --- | --- | --- |
-| Personal budget | Your month is a till roll. It gets thinner as you spend | [budget](examples/library/budget/index.html) |
-| Night run | The course unrolled into a strip, in the colors of the Munich 1972 games | [night-run](examples/library/night-run/index.html) |
-| Podcast player | How far you are is how much tape is on each reel | [podcast](examples/library/podcast/index.html) |
-| Server health | A healthy server is a flat line and a failing one shakes, like a seismograph | [server-health](examples/library/server-health/index.html) |
-| Dental front desk | The clinic from above, colored like old fire insurance maps | [dental-desk](examples/library/dental-desk/index.html) |
-| Rooms for students | Enamel house signs, and every room drawn to scale | [student-rooms](examples/library/student-rooms/index.html) |
+| Weather | The window is the forecast. Wipe the glass, move through the day, find a dry time to leave | [weather](examples/library/weather/index.html) |
+| Headphone shop | Each color brings its own world, and the dial on the ear turns the street down | [headphones](examples/library/headphones/index.html) |
+| Ramen order | Every topping lands in the bowl, and the broth changes the whole shop | [ramen](examples/library/ramen/index.html) |
+| Flight search | Start with the money, not the place. The globe shows how far it gets you | [flights](examples/library/flights/index.html) |
+| Music player | The cover is the whole screen. The page plays the songs itself, and you can turn off the drums | [music](examples/library/music/index.html) |
+| Spending | Each purchase is a ball, as big as its price. What is left per day comes first | [spending](examples/library/spending/index.html) |
+
+<details>
+<summary>On a phone</summary>
+
+![The same six pages on a phone](docs/library-six-phone.jpg)
+
+</details>
+
+GitHub shows the code of these files. Download one and open it in a browser, it needs no network.
 
 [How they were made](examples/README.md). Four earlier pairs are in [before-after](examples/before-after/README.md).
 
@@ -221,6 +230,6 @@ The idea of a searchable design library inside a skill comes from [ui-ux-pro-max
 
 The list of generic-design signs was checked against [codexdesign.io](https://codexdesign.io/guides/ai-ui-design-tells) and [Capital & Compute](https://capitalandcompute.net/blog/fix-ai-slop-design/).
 
-[MIT](LICENSE). Fonts in the examples are under the [SIL Open Font License](examples/FONT-LICENSES.txt). The observatory page contains [star data and astronomy code](examples/before-after/observatory/THIRD-PARTY.txt) by others. The pictures were rendered or drawn by code in this repo or by the agents that made the pages.
+[MIT](LICENSE). Fonts in the examples are under the [SIL Open Font License](examples/FONT-LICENSES.txt). The observatory page contains [star data and astronomy code](examples/before-after/observatory/THIRD-PARTY.txt) by others, and the flight page [map data and drawing code](examples/library/flights/THIRD-PARTY.txt). The pictures were rendered or drawn by code in this repo or by the agents that made the pages.
 
 Products and places in the library belong to their owners and are named as references. This project is not connected to them, and has no logos, fonts or files of theirs.
