@@ -179,8 +179,8 @@ node skills/find-ui-references/scripts/capture-reference.mjs https://example.com
 # Which free pictures are there? CC0, public domain and CC BY, on one sheet, with credits
 node skills/make-ui-images/scripts/find-images.mjs "bread oven" --shape wide
 
-# A lit 3D object on a transparent background, described in 20 lines. Needs `npm i -D three`
-node skills/make-ui-images/scripts/render-object.mjs skills/make-ui-images/assets/object.example.mjs --sheet
+# A lit 3D object on a transparent background, described in code. Needs `npm i -D three`
+node skills/make-ui-images/scripts/render-object.mjs examples/library/headphones/headphones.mjs --turn 45 --set color=7b4dff
 
 # What is broken, and what looks like nobody chose it? Four widths, light and dark
 node skills/check-ui/scripts/check-page.mjs http://localhost:3000 --dark ".dark"
@@ -195,7 +195,9 @@ node skills/build-ui/scripts/preview-options.mjs a.html b.html c.html --recommen
 node skills/check-ui/scripts/side-by-side.mjs reference.png build.png
 ```
 
-![A red coffee cup on a saucer, rendered from six angles](docs/cup-angles.jpg)
+`render-object` is how the agent gets a product picture when there is no photo. The headphones in the examples are [one file](examples/library/headphones/headphones.mjs). Angle, colors and taking them apart are options:
+
+![Orange headphones taken apart into dial, shell, board, driver and cushion, and the same headphones whole in orange, lime, violet and white from four angles](docs/object-options.jpg)
 
 `check-page` and `scan-source` exit with 1 when something needs fixing, so they fit in CI. For a time-dependent view, pass `--at 2026-12-24T12:00:00Z` to `check-page` for a reproducible UTC clock. If you break a rule on purpose, write the reason in `ui-check.json` and it passes.
 
