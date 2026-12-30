@@ -6,6 +6,8 @@ license: MIT
 
 # Add UI motion
 
+**First, read [no-slop](../no-slop/SKILL.md) and follow it for everything you make and say in this task.**
+
 Motion earns its place by answering a question: what changed, where did it go, what can I touch, what does this product do? The same fade-up on every section answers nothing, and makes people wait to read.
 
 ## 1. Choose the moments

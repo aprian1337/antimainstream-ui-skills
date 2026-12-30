@@ -115,7 +115,7 @@ It needs no packages and no network.
 npx skills add aprian1337/antimainstream-ui-skills
 ```
 
-Take all five skills, because they refer to each other.
+Take all six skills, because they refer to each other.
 
 **As a Claude Code plugin**
 
@@ -137,6 +137,14 @@ The scripts need Node 20 or newer and Playwright in your project:
 ```bash
 npm i -D playwright && npx playwright install chromium
 ```
+
+## No slop rules
+
+[`no-slop`](skills/no-slop/SKILL.md) holds the rules against filler in interfaces, visual style, wording, code and replies.
+
+- **With any skill here:** every other skill reads it first, so asking for UI or running `build-ui` brings the rules along.
+- **Claude Code plugin:** also loaded at the start of each session, for tasks that use no skill.
+- **Other work in other agents:** ask for `no-slop` by name, or append it to the file your agent reads, such as `AGENTS.md` or `GEMINI.md`.
 
 ## Use
 
@@ -169,6 +177,7 @@ The library, the references and the numbers in the skills are suggestions. Refer
 | [`make-ui-images`](skills/make-ui-images/SKILL.md) | Suggests pictures that fit, finds free ones and keeps the credits, or renders 3D objects from code |
 | [`add-ui-motion`](skills/add-ui-motion/SKILL.md) | Motion that explains something and does not crash phones, with code |
 | [`check-ui`](skills/check-ui/SKILL.md) | Tests the page in a real browser, then compares it with the references |
+| [`no-slop`](skills/no-slop/SKILL.md) | The rules against filler that the other five read first |
 
 The scripts also work on their own:
 
@@ -227,6 +236,8 @@ A real product gives it something better to follow: not "bold typography" but "o
 Pages that still came out generic are the most useful thing you can send. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
 ## Credits and license
+
+The no slop rules are written for this project. [anti-slop](https://github.com/miqdadbadjuber/anti-slop) and [unslop](https://github.com/heydamir/unslop) were read as references, and no text was copied.
 
 The idea of a searchable design library inside a skill comes from [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). No data was taken from it.
 

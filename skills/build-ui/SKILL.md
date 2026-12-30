@@ -7,6 +7,8 @@ compatibility: The scripts need Node 20 or newer and Playwright with Chromium.
 
 # Build UI
 
+**First, read [no-slop](../no-slop/SKILL.md) and follow it for everything you make and say in this task.**
+
 Generic UI is what you get when nobody chooses. Asked for "something modern", a model returns the average of everything it has seen. Banning the average only moves it: forbid purple gradients and you get cream paper with a serif, black with acid green, or warm gray with nothing on it. More taste words do not help either.
 
 What works is choosing on purpose. Find products that already solved this problem, work out the mechanism, and build that with the user's own content. References inform you, they do not bind you. Fonts, accent colors, palettes, layouts, motion and pictures are yours to choose, from anywhere, including your own idea. Drop any reference that does not fit this product, even all of them. The only bad choice is the one you did not notice making.

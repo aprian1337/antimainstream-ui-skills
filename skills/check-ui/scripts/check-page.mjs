@@ -15,7 +15,7 @@ import { mkdirSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import path from "node:path";
 import { launchBrowser, open, parseArgs, toUrl } from "./browser.mjs";
-import { EMOJI, FILLER, INVENTED_PROOF, VAGUE_ACTION, matchAny } from "./copy-rules.mjs";
+import { DASH, EMOJI, FILLER, INVENTED_PROOF, VAGUE_ACTION, matchAny } from "./copy-rules.mjs";
 import * as probes from "./page-probes.mjs";
 import { Findings, readConfig } from "./report.mjs";
 
@@ -191,6 +191,7 @@ async function checkContent(url) {
     const proof = matchAny(INVENTED_PROOF, text);
     if (proof) findings.add("tell", "invented-proof", "Looks like made-up proof or placeholder text. Use something real or remove it.", `"${proof}"`);
     if (action && VAGUE_ACTION.test(text)) findings.add("tell", "vague-action", "Name the button after what happens next.", `"${text}"`);
+    if (DASH.test(text)) findings.add("tell", "dash-copy", "A dash joins the sentence. Use a period, comma, colon or \"to\".", `"${text.slice(0, 70)}"`);
     if (chrome && EMOJI.test(text)) findings.add("tell", "emoji-chrome", "Emoji in headings or controls. Use an icon set, or nothing.", `"${text.slice(0, 50)}"`);
   }
 

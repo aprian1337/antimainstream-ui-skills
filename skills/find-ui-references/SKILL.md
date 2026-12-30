@@ -7,6 +7,8 @@ compatibility: The scripts need Node 20 or newer. Measuring live sites also need
 
 # Find UI references
 
+**First, read [no-slop](../no-slop/SKILL.md) and follow it for everything you make and say in this task.**
+
 A reference is useful when you can say what it does and build that. "Clean like Stripe" is a mood. "Headline 188px at weight 800, line height 0.88, beside a live character that breaks out of its frame" is a mechanism.
 
 ## Suggestions, not orders

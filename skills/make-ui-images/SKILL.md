@@ -7,6 +7,8 @@ compatibility: The scripts need Node 20 or newer and Playwright with Chromium. r
 
 # Make UI images
 
+**First, read [no-slop](../no-slop/SKILL.md) and follow it for everything you make and say in this task.**
+
 Type, color and boxes can only carry a screen so far. One good picture of a real thing gives it a subject. This is also where most generated pages go wrong in the other direction: blobs, glowing orbs, a robot hand, smiling people at a laptop. A picture earns its place when it could only belong to this product.
 
 ## 1. Suggest before you make

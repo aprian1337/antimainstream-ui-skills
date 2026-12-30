@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
+
+- New skill `no-slop` for interfaces, style, wording, code and replies. The other skills read it first, and the Claude Code plugin also loads it at the start of each session.
+- `check-page` reports dashes in visible text (`dash-copy`), pills with a bullet dot (`dot-chip`), colored left stripes (`side-stripe`) and arrows on many buttons (`button-arrows`).
 
 - New order when things conflict: the user, UX, fit, current, surprise. `build-ui` no longer tells the agent to pick what a competitor would not dare. The natural look of a subject is always a candidate.
 - New guides `ux.md` (the main task and its steps come before the look) and `current.md` (search for this year's products, and how to use glass, depth and other current ingredients well).

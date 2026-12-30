@@ -7,6 +7,8 @@ compatibility: Needs Node 20 or newer and Playwright with Chromium. Set CHROME_P
 
 # Check UI
 
+**First, read [no-slop](../no-slop/SKILL.md) and follow it for everything you make and say in this task.**
+
 Run the scripts, then look. The scripts catch what you overlook, and they cannot tell whether the result is any good.
 
 ## 1. Run the scripts

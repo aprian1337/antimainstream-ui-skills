@@ -75,6 +75,20 @@ test("a single matter of taste is a question and does not fail", async () => {
   assert.equal(code, 0, stdout);
 });
 
+test("dashes and dotted chips are reported, compound words are not", async () => {
+  const cwd = temp();
+  const page = async (name, body) => {
+    const file = path.join(cwd, `${name}.html`);
+    writeFileSync(file, `<!doctype html><html lang="en"><title>${name}</title><style>.chip{display:inline-block;padding:4px 12px;border:1px solid #777;border-radius:999px}.chip::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#0a7}</style><body style="background:#fff;color:#111"><main>${body}</main></body></html>`);
+    const { stdout } = await run(check, [file, "--json", "--widths", "1440", "--themes", "light"], cwd);
+    return JSON.parse(stdout).findings.map((f) => f.rule);
+  };
+  const bad = await page("bad", '<h1>Fast — and simple</h1><p><span class="chip">Open now</span></p>');
+  assert.ok(bad.includes("dash-copy") && bad.includes("dot-chip"), bad.join());
+  const good = await page("good", "<h1>Sign-in for walk-ins</h1><p>Open 9 to 5.</p>");
+  assert.ok(!good.includes("dash-copy") && !good.includes("dot-chip"), good.join());
+});
+
 test("the example page passes", async () => {
   const [page, source] = await Promise.all([
     // The sky and water deliberately change with the hour. Check a reproducible daytime view.

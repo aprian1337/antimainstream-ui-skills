@@ -23,6 +23,9 @@ export const INVENTED_PROOF = [
   /\blorem ipsum\b/i,
 ];
 
+// An em or en dash, or a hyphen used as one between words. Compound words like "sign-in" are fine.
+export const DASH = /[—–]|\p{L} -{1,2} \p{L}/u;
+
 export const EMOJI = /\p{Extended_Pictographic}(?<![©®™↔↕↩↪▶◀])/u;
 
 export const matchAny = (rules, text) => {

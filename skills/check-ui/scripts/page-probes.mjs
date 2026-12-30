@@ -428,6 +428,36 @@ export function tells() {
     if (sameKit) tell("icon-card-grid", "Equal cards of icon, title and one sentence. Show each feature working, at the size it deserves.", ui.name(parent));
   }
 
+  // Chips and badges that carry a bullet: a round dot, or a bullet character, inside a small pill.
+  const dotted = all.filter((el) => {
+    const s = styles.get(el);
+    const b = el.getBoundingClientRect();
+    const text = el.textContent.trim();
+    if (!text || text.length > 40 || b.height > 48 || b.width <= b.height) return false;
+    if (parseFloat(s.borderTopLeftRadius) < b.height / 2 - 1) return false;
+    if (!ui.rgba(s.backgroundColor)[3] && s.borderTopWidth === "0px") return false;
+    if (/^[•●∙·]/.test(text)) return true;
+    const isDot = (d, w, h) => w > 0 && w <= 12 && Math.abs(w - h) < 1 && parseFloat(d.borderTopLeftRadius) > 0 && (parseFloat(d.borderTopLeftRadius) >= w / 2 - 0.5 || d.borderTopLeftRadius === "50%");
+    const before = getComputedStyle(el, "::before");
+    if (before.content !== "none" && (/[•●∙]/.test(before.content) || (isDot(before, parseFloat(before.width), parseFloat(before.height)) && ui.rgba(before.backgroundColor)[3] > 0))) return true;
+    return [...el.children].some((kid) => {
+      const k = kid.getBoundingClientRect();
+      return !kid.textContent.trim() && styles.has(kid) && isDot(styles.get(kid), k.width, k.height) && ui.rgba(styles.get(kid).backgroundColor)[3] > 0;
+    });
+  });
+  if (dotted.length) tell("dot-chip", "A pill with a bullet dot, a very common generated look. Say the status in plain words, or drop the pill.", `${dotted.length}, such as ${ui.name(dotted[0])}`);
+
+  const stripes = all.filter((el) => {
+    const s = styles.get(el);
+    const b = el.getBoundingClientRect();
+    const color = ui.rgba(s.borderLeftColor);
+    return b.width >= 160 && b.height >= 40 && parseFloat(s.borderLeftWidth) >= 3 && s.borderTopWidth === "0px" && s.borderRightWidth === "0px" && color[3] > 0.5 && ui.hsl(color)[1] > 0.3;
+  });
+  if (stripes.length >= 2) tell("side-stripe", "Colored bars down the left edge as decoration. Group with space or a surface instead.", `${stripes.length}, such as ${ui.name(stripes[0])}`);
+
+  const arrows = all.filter((el) => /^(BUTTON|A)$/.test(el.tagName) && /[→↗]$/.test(el.textContent.trim()));
+  if (arrows.length >= 3) tell("button-arrows", "An arrow on button after button. Keep it only where it shows direction.", `${arrows.length} controls`);
+
   const boxedRadius = new Map();
   for (const el of all) {
     const s = styles.get(el);
