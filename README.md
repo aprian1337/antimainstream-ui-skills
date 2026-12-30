@@ -90,16 +90,17 @@ Asking a model for creative directions gives you the same five every time. So th
 
 | | |
 | --- | --- |
-| **264 worlds** | Station clocks, nautical charts, batik, chess notation, mixing desks, seismographs, pecel lele banners. Each says how it looks, how it could work as an interface, its colors, type, motion and a source to look at |
-| **40 products** | From GitHub to Swiss railways and the Financial Times. The colors are read from their published design packages, with the version, and [a script](tools/check-library.mjs) checks every one |
+| **603 worlds** | Station clocks, nautical charts, batik, chess notation, mixing desks, seismographs, pecel lele banners. Each says how it looks, how it could work as an interface, its colors, type, motion and a source to look at |
+| **100 products** | From GitHub to Swiss railways and the Financial Times. The colors are read from their published design packages, with the version, and [a script](tools/check-library.mjs) checks every one |
 | **88 kinds of product** | What everybody does (so you repeat it only on purpose), real things from that trade, and a first screen only it could have |
-| **50 layouts, 44 twists, 155 free fonts, 41 galleries** | To combine, and to look further |
+| **2,187 wild leads** | Only a name, a kind and a link, from glass art to musical notation. Each brief hands out three, so the agent has to go and look |
+| **80 layouts, 80 twists, 316 free fonts, 61 galleries** | To combine, and to look further |
 
 ```bash
 node skills/find-ui-references/scripts/library.mjs brief "booking app for a barbershop"
 ```
 
-A brief gives three directions that differ in world, layout, leading color and type: one close to the product, one from next door, one from far away. It remembers what it showed you, so the next run brings new ones. Worlds, layouts and twists alone make 580,800 combinations before colors, fonts and products. Many of them are nonsense, and the skill tells the agent how to judge: the world must explain the product and make the task easier, and it has to beat the plain subject done well.
+A brief gives three directions that differ in world, layout, leading color and type: one close to the product, one from next door, one from far away. It remembers what it showed you, so the next run brings new ones. Worlds, layouts and twists alone make 3,859,200 combinations before colors, fonts and products. Many of them are nonsense, and the skill tells the agent how to judge: the world must explain the product and make the task easier, and it has to beat the plain subject done well.
 
 ```bash
 node skills/find-ui-references/scripts/library.mjs search "waiting in line"
@@ -227,7 +228,7 @@ A real product gives it something better to follow: not "bold typography" but "o
 - `find-images` has only been tested against a local copy of the image sites' answers so far. Please open an issue if a live search fails.
 - Phone load is measured in desktop Chromium. Try heavy pages on a real phone.
 - The wording checks know English and a little Indonesian.
-- World colors are approximate, and most world sources have not been read line by line. The 150 newest worlds link to Wikipedia pages that were checked to exist. Corrections are welcome.
+- World colors are approximate, and most world sources have not been read line by line. 601 worlds link to Wikipedia pages that were checked to exist. The wild leads are names taken from Wikipedia categories and filtered by a script, so a few are off topic. In the 60 newest products the colors are checked, and the one-line lesson is a reading of the token names, not of the brand's guidelines. Corrections are welcome.
 - The gap depends on the model. Strong models already make good pages without the skills. One of those was better than ours, and it changed the skills.
 - It takes longer and uses more tokens, because the agent looks for references, compares styles and checks the result.
 

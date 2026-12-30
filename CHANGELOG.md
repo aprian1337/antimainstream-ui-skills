@@ -2,7 +2,9 @@
 
 ## 1.4.0
 
-- Much bigger library: 264 worlds (was 114), 88 kinds of product (66), 50 layouts (24), 44 twists (20), 155 free fonts (54) and 41 galleries (20). Products are unchanged.
+- Much bigger library: 603 worlds (was 114), 100 products (40), 88 kinds of product (66), 80 layouts (24), 80 twists (20), 316 free fonts (54) and 61 galleries (20).
+- New wild layer: 2,187 references known by name, kind and Wikipedia link. Every brief hands out three, and `search --in wild` finds them.
+- `build-ui` now requires browsing before a new page or a redesign, and writing the links in `DESIGN.md`.
 
 - New skill `no-slop` for interfaces, style, wording, code and replies. The other skills read it first, and the Claude Code plugin also loads it at the start of each session.
 - `check-page` reports dashes in visible text (`dash-copy`), pills with a bullet dot (`dot-chip`), colored left stripes (`side-stripe`) and arrows on many buttons (`button-arrows`).
