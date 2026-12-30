@@ -1,6 +1,6 @@
 ---
 name: find-ui-references
-description: Find references to base a UI on. Has a searchable offline library of 40 real products with exact colors and 114 visual worlds from outside the web, combines them into fresh design directions, and measures live sites (type, color, spacing, radius, motion). Use before designing any page or app screen, when the user names a site to follow ("like Linear", "copy the feel of this"), asks for design inspiration, Dribbble or Awwwards references, when several creative or unusual design directions are wanted, or when a design feels generic and needs a real source.
+description: Find references to base a UI on. Has a searchable offline library of 40 real products with exact colors and 264 visual worlds from outside the web, combines them into fresh design directions, and measures live sites (type, color, spacing, radius, motion). Use before designing any page or app screen, when the user names a site to follow ("like Linear", "copy the feel of this"), asks for design inspiration, Dribbble or Awwwards references, when several creative or unusual design directions are wanted, or when a design feels generic and needs a real source.
 license: MIT
 compatibility: The scripts need Node 20 or newer. Measuring live sites also needs Playwright with Chromium and network access; the library needs neither.
 ---

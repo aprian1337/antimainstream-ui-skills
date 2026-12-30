@@ -2,6 +2,8 @@
 
 ## 1.4.0
 
+- Much bigger library: 264 worlds (was 114), 88 kinds of product (66), 50 layouts (24), 44 twists (20), 155 free fonts (54) and 41 galleries (20). Products are unchanged.
+
 - New skill `no-slop` for interfaces, style, wording, code and replies. The other skills read it first, and the Claude Code plugin also loads it at the start of each session.
 - `check-page` reports dashes in visible text (`dash-copy`), pills with a bullet dot (`dot-chip`), colored left stripes (`side-stripe`) and arrows on many buttons (`button-arrows`).
 
