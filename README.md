@@ -207,9 +207,9 @@ Lists of forbidden looks do not fix generic design. Forbid purple gradients and 
 
 A real product gives it something better to follow: not "bold typography" but "one three-word headline fills half the first screen, and everything else is 20px or less". The skills copy how something works and never logos, pictures or text. Each choice goes into a `DESIGN.md` with its reason, so the next page follows the same rules.
 
-[Another example](examples/tide-table/index.html), made while writing the skills: a tide page where the chart is the water.
+[Another example](examples/tide-table/index.html), made with the skills: a tide page that shows whether your boat can cross the sandbar. The water follows the time, and the keel grows with the slider.
 
-![A sentence that answers the question, above a curve that is also the surface of the sea](docs/tide-desktop.jpg)
+![The words Clear for 3 h 39 min above a sailing boat on a sea that is cut open, with its keel passing over a sandbar](docs/tide-desktop.jpg)
 
 ## Limits
 

@@ -14,6 +14,7 @@
 - `preview-options` writes next to the files when they are in a folder inside `.ui/`, and uses file names when titles repeat.
 - Three new before and after pairs, made by fresh agents, and new previews for a small cinema.
 - Six new library pages: weather, headphones, ramen, flights, music and spending. They replace the six from 1.3.0.
+- The tide example is new: a sea cut open, with a boat, a keel and a sandbar that follow the tide.
 - `check-page` no longer takes an entrance animation that is still running on a slow machine for content that waits for scrolling.
 - `build-ui` first asks whether you want to choose from previews or go with its recommendation. Previews are at least three sketches you can try, shown before any real code, with "none of these" as an answer.
 - New script `preview-options` puts the sketches in one picture (desktop and phone) and in one page, and reports broken or lookalike options.

@@ -9,7 +9,9 @@ const MEAN = 2.6;
 const BAR = 1.2;
 const SPARE = 0.5;
 const TOP = 5.2;
+const VIEW = 7.6; // The chart is taller than the highest tide, for the labels.
 const MIN = 60_000;
+const onChart = (height) => (1 - height / VIEW) * 100;
 
 const level = (ms) =>
   PARTS.reduce((sum, p) => sum + p.size * Math.cos(((p.speed * ms) / 3_600_000 - p.phase) * (Math.PI / 180)), MEAN);
@@ -64,21 +66,22 @@ function area(start, a = 0, b = 1440, step = 10) {
   return `${d}L${b} ${(TOP - level(start + b * MIN)).toFixed(3)}L${b} ${TOP}Z`;
 }
 
+// Hour, top of the sky, sky at the water, the water.
 const HOURS = [
-  [0, [19, 33, 58], [10, 20, 36]],
-  [4.5, [19, 33, 58], [10, 20, 36]],
-  [6.5, [242, 180, 140], [61, 100, 112]],
-  [9, [191, 225, 238], [29, 106, 128]],
-  [16, [191, 225, 238], [29, 106, 128]],
-  [18.5, [238, 154, 118], [74, 79, 102]],
-  [20.5, [19, 33, 58], [10, 20, 36]],
-  [24, [19, 33, 58], [10, 20, 36]],
+  [0, [9, 16, 52], [44, 52, 110], [10, 44, 84]],
+  [4.5, [9, 16, 52], [44, 52, 110], [10, 44, 84]],
+  [6.3, [108, 128, 206], [255, 176, 140], [30, 110, 138]],
+  [8.5, [62, 164, 228], [206, 240, 246], [14, 142, 168]],
+  [15.5, [62, 164, 228], [206, 240, 246], [14, 142, 168]],
+  [17.8, [122, 92, 176], [255, 158, 112], [32, 98, 136]],
+  [20, [9, 16, 52], [44, 52, 110], [10, 44, 84]],
+  [24, [9, 16, 52], [44, 52, 110], [10, 44, 84]],
 ];
 function light(hour) {
   const i = Math.max(0, HOURS.findIndex(([h]) => h > hour) - 1);
   const [from, to] = [HOURS[i], HOURS[i + 1]];
   const k = (hour - from[0]) / (to[0] - from[0]);
-  return [1, 2].map((c) => from[c].map((v, n) => Math.round(v + (to[c][n] - v) * k)));
+  return [1, 2, 3].map((c) => from[c].map((v, n) => Math.round(v + (to[c][n] - v) * k)));
 }
 const brightness = (rgb) => {
   const [r, g, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
@@ -96,11 +99,11 @@ function drawMoment() {
   const deep = height >= need();
   const change = nextChange(t);
   const rising = level(t + MIN) > height;
-  const wait = change && span(change - t);
+  const wait = change && `<span>${span(change - t)}</span>`;
 
-  $("answer").textContent = following
+  $("answer").innerHTML = following
     ? deep
-      ? change ? `Cross in the next ${wait}` : "Cross any time today"
+      ? change ? `Clear for ${wait}` : "Cross any time today"
       : change ? `Wait ${wait}` : "Too shallow all day"
     : deep
       ? `Clear at ${clock(t)}`
@@ -110,33 +113,25 @@ function drawMoment() {
   const then = !change ? "" : deep ? ` Too shallow from ${clock(change)}.` : ` Deep enough from ${clock(change)}.`;
   $("detail").textContent = `${meters(over)} over the bar and ${direction}.${then}`;
 
-  const [sky, sea] = light(minute / 60);
+  const [sky] = light(minute / 60);
   const root = document.querySelector(".sea").style;
   root.setProperty("--sky", `rgb(${sky})`);
-  root.setProperty("--sea", `rgb(${sea})`);
-  root.setProperty("--on-sky", brightness(sky) > 0.18 ? "#08121c" : "#ffffff");
+  root.setProperty("--on-sky", brightness(sky) > 0.2 ? "#0b1d33" : "#ffffff");
   $("head").style.left = `${(minute / 1440) * 100}%`;
-  $("head").style.setProperty("--y", `${(1 - height / TOP) * 100}%`);
+  $("head").style.setProperty("--y", `${onChart(height)}%`);
   $("scrub").value = minute;
   $("scrub").setAttribute("aria-valuetext", `${clock(t)}, ${meters(over)} over the bar`);
   $("back").hidden = following;
+  window.seaView?.wake();
 }
 
 function drawDay() {
-  const limit = TOP - need();
-  $("curve").setAttribute("viewBox", `0 0 1440 ${TOP}`);
-  $("water").setAttribute("d", area(start));
-  // The longest wait of the day is where the label has room.
-  const edges = [[-1, -1], ...windows(start), [1440, 1440]];
-  const waits = edges.slice(1).map(([from], i) => [edges[i][1], from]);
-  const [from, to] = waits.sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0];
-  const label = $("need").firstElementChild;
-  $("need").style.top = `${(limit / TOP) * 100}%`;
-  label.textContent = `Your keel needs ${meters(need() - BAR)}`;
-  label.style.left = `${((from + to) / 2 / 1440) * 100}%`;
+  const deep = windows(start).map(([a, b]) => `<path class="deep" d="${area(start, a, b + 1)}"/>`).join("");
+  $("curve").setAttribute("viewBox", `0 0 1440 ${VIEW}`);
+  $("curve").innerHTML = `<g transform="translate(0 ${VIEW - TOP})"><path class="thin" d="${area(start)}"/>${deep}</g>`;
   $("turns").innerHTML = turns(start)
-    .filter(({ i }) => i > 90 && i < 1350)
-    .map(({ i, height, high }) => `<p class="turn"${high ? " data-high" : ""} style="left:${(i / 1440) * 100}%;top:${(1 - height / TOP) * 100}%"><b>${clock(start + i * MIN)}</b>${high ? "High" : "Low"} ${meters(height)}</p>`)
+    .filter(({ i }) => i > 70 && i < 1370)
+    .map(({ i, height, high }) => `<p class="turn"${high ? " data-high" : ""} style="left:${(i / 1440) * 100}%;top:${onChart(height)}%"><b>${clock(start + i * MIN)}</b>${high ? "High" : "Low"} ${meters(height)}</p>`)
     .join("");
 }
 

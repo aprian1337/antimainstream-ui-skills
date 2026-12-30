@@ -5,7 +5,7 @@
 | [`library/`](library) | Six everyday products, each in its own style, made with the newest version |
 | [`previews/`](previews) | Three sketches to choose from, for a small cinema. Made on 30 December 2026 in the same way as the library pages, and corrected several times. The whale, the village and the popcorn are rendered from `objects/` |
 | [`before-after/`](before-after/README.md) | The same request with and without the skills |
-| [`tide-table/`](tide-table/index.html) | A page made by hand while writing the skills |
+| [`tide-table/`](tide-table/index.html) | Can your boat cross the sandbar right now? A sea cut open, with a 3D boat |
 
 ## How the library pages were made
 

@@ -1,0 +1,24 @@
+// A small sailing boat, side on, bow to the right. Units: meters. --set part=keel gives only the keel, one meter deep.
+export default function build({ THREE, make, options }) {
+  const all = new THREE.Group();
+  const loft = (N, M, fn, mat) => { const P = [], I = []; for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) P.push(...fn(i / N, j / M)); for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + 1; I.push(a, a + M + 1, b, b, a + M + 1, b + M + 1); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); mat.side = THREE.DoubleSide; const m = new THREE.Mesh(g, mat); all.add(m); return m; };
+  if (options.part === "keel") { // A fin with a lead bulb.
+    loft(40, 60, (v, u) => { const a = u * Math.PI * 2, y = -v * .9, c = .62 - .16 * v; return [Math.cos(a) * c - v * .22, y, Math.sin(a) * .09]; }, make.paint("#8c1c2b", { roughness: .4 }));
+    loft(60, 48, (v, u) => { const a = u * Math.PI * 2, r = .13 * Math.sin(Math.PI * Math.min(1, v * 1.02) ** .7) ** .6 + .001; return [(.5 - v) * 1.9 - .2, -.9 + Math.sin(a) * r, Math.cos(a) * r * 1.2]; }, make.metal("#6e7a86", { roughness: .35 })); return all; }
+  const L = 7.4, sheer = (u) => .78 + .34 * (u - .42) ** 2 * 3, half = (u) => 1.18 * Math.sin(Math.PI * (.24 + .76 * u) ** 1.12) ** .8, deep = (u) => .46 * Math.sin(Math.PI * Math.min(1, .16 + u * .86)) ** .8;
+  const hull = (part) => (u, v) => { const x = (u - .5) * L + (part ? .0 : 0) + (u > .86 ? (u - .86) * 3 * (1 - v) * .5 : 0), a = v * Math.PI, w = half(u), y = v < .5 ? 0 : 0; const s = Math.cos(a), d = Math.sin(a) ** .72; return [x, sheer(u) - (sheer(u) + deep(u)) * d, s * w * (1 - .12 * d)]; };
+  const skin = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .28, clearcoat: 1, clearcoatRoughness: .1 }); const h = loft(200, 700, hull(1), skin), p = h.geometry.attributes.position, c = [], white = new THREE.Color("#fffaf0"), red = new THREE.Color("#e2362f"), navy = new THREE.Color("#17365f");
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i), q = y < .04 ? red : y < .16 ? white : y > .62 + (sheer(p.getX(i) / L + .5) - .78) ? navy : white; c.push(q.r, q.g, q.b); } h.geometry.setAttribute("color", new THREE.Float32BufferAttribute(c, 3));
+  loft(80, 12, (u, v) => { const w = half(u) * (1 - 2 * v); return [(u - .5) * L, sheer(u) + .06 * (1 - (2 * v - 1) ** 2), w]; }, make.matte("#d8a468"));
+  const cabin = loft(60, 40, (u, v) => { const a = v * Math.PI, w = .66 * Math.sin(Math.PI * (.12 + .8 * u)) ** .4, t = Math.min(1, Math.min(u * 9, (1 - u) * 3.2)); return [-1.5 + u * 3.1, .8 + .5 * t * Math.sin(a) ** .4, Math.cos(a) * w]; }, make.paint("#fff4e2")); cabin;
+  for (const x of [-.85, -.2, .45]) { const w = new THREE.Mesh(new THREE.SphereGeometry(.13, 32, 20), make.plastic("#17365f", { roughness: .1 })); w.scale.set(1.35, .85, .3); w.position.set(x, 1.06, .6); all.add(w); }
+  const wood = () => make.matte("#c98a4b"); const pole = (a, b, r) => all.add(make.tube([a, a.map((v, i) => (v + b[i]) / 2), b], r, wood())); pole([.55, .8, 0], [.55, 9.4, 0], .065); pole([.5, 1.75, 0], [-3.1, 1.66, .2], .05); pole([-3.45, .6, .1], [-3.95, -.1, .1], .05);
+  const cloth = (col) => new THREE.MeshPhysicalMaterial({ color: col, roughness: .8, sheen: .5, side: THREE.DoubleSide });
+  // Sails: a triangle that bellies out toward us.
+  const sail = (A, B, C, belly, col, stripes) => { const N = 120, M = 420, f = (u, v) => { const lo = A.map((a, i) => a + (B[i] - a) * u), k = lo.map((a, i) => a + (C[i] - a) * v), e = 1 - v; return [k[0] - .28 * Math.sin(Math.PI * v) * u * (stripes ? 1 : .2), k[1], k[2] + belly * Math.sin(Math.PI * u) * Math.sin(Math.PI * (.12 + .88 * v)) * (.35 + e * .65)]; }; const m = loft(N, M, f, cloth(col)); if (stripes) { const q = m.geometry.attributes.position, k = [], a = new THREE.Color(col), b = new THREE.Color(stripes); for (let i = 0; i < q.count; i++) { const y = q.getY(i), z = y > 5.1 && y < 6.6 ? b : a; k.push(z.r, z.g, z.b); } m.geometry.setAttribute("color", new THREE.Float32BufferAttribute(k, 3)); m.material.color.set("#fff"); m.material.vertexColors = true; } };
+  sail([.45, 1.95, 0], [-3.05, 1.85, .2], [.5, 9.2, 0], .75, "#fff8ea", "#ff8a3c"); sail([.85, 1.35, .05], [3.75, 1.15, 0], [.62, 8.2, 0], .6, "#ffcf4a");
+  all.add(make.tube([[3.85, 1.05, 0], [2.2, 4.8, 0], [.6, 8.7, 0]], .012, make.matte("#5a4632")));
+  // Someone at the tiller.
+  const ball = (r, col, x, y, z, s = [1, 1, 1]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), make.matte(col)); m.position.set(x, y, z); m.scale.set(...s); all.add(m); }; ball(.3, "#f2b705", -2.65, 1.18, .28, [.85, 1.25, .8]); ball(.19, "#a9683f", -2.62, 1.72, .28); ball(.2, "#17365f", -2.63, 1.78, .27, [1.05, .8, 1.05]);
+  return all;
+}
