@@ -58,6 +58,8 @@ What the user says about their own taste outranks every guideline in these skill
 
 ### 3. Get references
 
+**Browse before you design. This step is not optional for a new page or a redesign,** even when the library already gave a direction you like. Search the web with this year in the query, open at least three recent products or pages close to this task, and look at at least one thing from outside software: an object, a place or a printed piece. Write the links in `DESIGN.md` with what each one gave. If you have no way to browse, say so to the user and in `DESIGN.md`; never describe a page you did not open.
+
 No preference from the user means that recent products lead, not that anything goes. Read [references/current.md](references/current.md) for how to find them and how to use glass, depth and other current ingredients well.
 
 Use the `find-ui-references` skill (`../find-ui-references/SKILL.md`). You need two to four real products and, from each, mechanisms you can build, with numbers. The user's own references go first. The rest can be any site or app on the internet, and need not be in the library.
