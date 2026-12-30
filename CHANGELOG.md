@@ -12,7 +12,7 @@
 - New guide `style.md`: the agent chooses color, type, material and picture itself, from anywhere, by dressing the real first screen in three styles and scoring what it sees. Gradients, and glass over them, are welcome and never required.
 - `check-page` and `scan-source` no longer fail a page for matters of taste. They ask about them (`style`), and report `average-look` when four or more come together.
 - `preview-options` writes next to the files when they are in a folder inside `.ui/`, and uses file names when titles repeat.
-- Three new before and after pairs and new previews for the laundry app, all made by fresh agents.
+- Three new before and after pairs, made by fresh agents, and new previews for a small cinema.
 - Six new library pages: weather, headphones, ramen, flights, music and spending. They replace the six from 1.3.0.
 - `check-page` no longer takes an entrance animation that is still running on a slow machine for content that waits for scrolling.
 - `build-ui` first asks whether you want to choose from previews or go with its recommendation. Previews are at least three sketches you can try, shown before any real code, with "none of these" as an answer.

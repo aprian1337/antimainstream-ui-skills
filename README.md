@@ -150,11 +150,11 @@ The agent first asks you a few things:
 
 If you want to choose, you get at least three previews before any real code: a picture with desktop and phone side by side, and a page where you can try them. Pick one, mix two, or say none of them fit and get new ideas.
 
-> I want an app for Bilas, a small laundry in Jakarta, where customers follow their wash and know when to pick it up. Make it modern and beautiful. Show me previews first, I want to choose.
+> I want an app for Ninety, a small cinema with ninety seats, where people pick a film and a good seat. Make it modern and beautiful. Show me previews first, I want to choose.
 
-![Three previews for a laundry app: clothes tumbling behind a washing machine door, care label symbols as big blocks of color, and a pile of folded laundry that grows piece by piece](docs/preview-options.jpg)
+![Three previews for a cinema app: the view of the screen from seat F6 with a seat map, a film poster that fills the page with a whale floating over a village, and tickets stuck in a striped bucket of popcorn](docs/preview-options.jpg)
 
-Made by one fresh agent in one attempt. All three can be tried: [the window](examples/previews/window.html), [the care label](examples/previews/label.html), [every piece](examples/previews/pile.html).
+Each one answers a different question first. [From your seat](examples/previews/seat.html) shows what you will see from there, heads in front included. [Step into the poster](examples/previews/poster.html) lets the sky follow the showing you pick. In [Pull a ticket](examples/previews/popcorn.html) the bucket is as full as the room.
 
 If you would rather not choose, say so. It builds what it recommends and tells you why. Your answers win over its rules.
 
