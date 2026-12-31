@@ -145,12 +145,6 @@ function brief(request, { directions = 3, seed = `${Date.now()}${Math.random()}`
   const products = byId("products", [...(kind?.products ?? []), ...(second?.products ?? [])]);
   const layouts = indexOf(lib.compositions)(topic).map((hit) => hit.item);
   const kin = [...new Set([...products, ...indexOf(lib.products)(topic).map((hit) => hit.item)])].slice(0, 8);
-  const faces = lib.fonts.filter((f) => !f.tags.some((t) => ["avoid by default", "one script only"].includes(t)));
-  // A gimmick face is offered only when the lettering of the world asks for it by name,
-  // and a handwritten one only when that lettering is made by hand.
-  const handmade = /hand|script|brush|chalk|marker|pencil|written|cursive|calligraph/i;
-  const suits = (f, world) => (f.kind !== "hand" || handmade.test(world.type)) && (!f.tags.includes("novelty") || f.tags.some((t) => t !== "novelty" && new RegExp(`\\b${t}\\b`, "i").test(world.type)));
-  const isText = (f) => ["sans", "serif"].includes(f.kind) && f.tags.some((t) => /text|apps|reading|education|news|documents|public service|articles|tools/.test(t));
 
   const sources = [
     { distance: "close", why: "A world that fits this product, though few competitors use it.", list: home },
@@ -183,11 +177,8 @@ function brief(request, { directions = 3, seed = `${Date.now()}${Math.random()}`
     const layout = take(i % 3 < 2 && suited.length ? suited : lib.compositions);
     const twist = take(lib.twists);
     const product = take(kin.length ? kin : lib.products);
-    const usable = faces.filter((f) => suits(f, world));
-    const display = take(fresh(indexOf(usable.filter((f) => !isText(f) || f.kind === "serif"))(`${world.type} ${world.tags.join(" ")} ${world.look}`).map((hit) => hit.item)).slice(0, 5)) ?? take(usable);
-    const text = take(faces.filter((f) => isText(f) && f.id !== display.id));
-    ids.push(world.id, layout.id, twist.id, product.id, display.id, text.id);
-    result.push({ distance, why, world, layout, twist, product, display, text, colors });
+    ids.push(world.id, layout.id, twist.id, product.id);
+    result.push({ distance, why, world, layout, twist, product, colors });
   }
 
   // A few leads nobody has described, so the agent has to go and look for itself.
@@ -205,8 +196,6 @@ function brief(request, { directions = 3, seed = `${Date.now()}${Math.random()}`
   return { request, seed, kind, loose, second, directions: result, sparks, galleries: lib.galleries.filter((g) => g.url.includes("{q}")).map((g) => ({ ...g, url: g.url.replace("{q}", encodeURIComponent(kind?.name.split(",")[0].toLowerCase() ?? request)) })) };
 }
 
-const swatch = (c) => `${c.name} \`${c.hex}\``;
-
 function briefText(b) {
   const out = [`# ${b.request}`, ""];
   if (b.kind) {
@@ -217,14 +206,11 @@ function briefText(b) {
     out.push(`**A first screen only this product could have:** ${b.kind.hero}.${b.second ? ` Or: ${b.second.hero}.` : ""}`);
   } else out.push("No kind of product in the library matches these words, so the first direction is not a close one. Try plainer English, or write down yourself what everybody does for this product, five real things from its world, and a first screen only it could have.");
   b.directions.forEach((d, i) => {
-    const c = d.colors;
-    out.push("", `## ${i + 1}. ${d.world.name} (${d.distance}, \`${d.world.id}\`)`, "", d.why, "",
+      out.push("", `## ${i + 1}. ${d.world.name} (${d.distance}, \`${d.world.id}\`)`, "", d.why, "",
       `- **World:** ${d.world.look}.`,
       `- **As an interface:** ${d.world.build}.`,
       `- **Layout, ${d.layout.name.toLowerCase()}:** ${d.layout.how}. ${d.layout.detail}.`,
       `- **Twist, ${d.twist.name.toLowerCase()}:** ${d.twist.how}.`,
-      `- **Color, one possible palette:** ${swatch(c.lead)} leads, ${swatch(c.partner)} answers${c.spark ? `, ${swatch(c.spark)} sparks` : ""}${c.others.length ? `; also ${c.others.map(swatch).join(", ")}` : ""}. Text on the lead: \`${c.text}\` (${c.ratio.toFixed(1)}:1).`,
-      `- **Type:** the original has ${d.world.type.toLowerCase()}. Choose your own fonts for the voice this product needs. Two to compare with: ${d.display.name} (${d.display.look}) and, for reading, ${d.text.name}.`,
       `- **Motion:** ${d.world.motion}.`,
       `- **Behave like ${d.product.name}:** ${d.product.lesson}.`,
       `- **Look at the real one:** ${d.world.source}`);
@@ -233,11 +219,11 @@ function briefText(b) {
     "Only a name and a link. Open one before using it, and look for what it could teach about layout, marks, color or movement.", "",
     ...b.sparks.map((s) => `- ${s.name} (${s.kind}): ${s.source}`));
   out.push("", "## Before you choose", "",
-    "Everything above is a suggestion. Change the accent, the palette, the fonts, the layout or the motion, or drop all three directions for a better idea of your own or a site you found anywhere on the internet.", "",
+    "This is a shelf of extra references, not a style to follow. The style is yours: color, fonts, material and pictures come from what you found on the internet and chose by looking. Nothing here names a palette or a font for this page, on purpose. Using none of it is fine.", "",
     "1. For each direction, finish this sentence with facts from the product: \"In this world the ___ is our ___.\" If you cannot fill it twice, drop the direction.",
     "2. Mix freely. Keep the world of one and the layout of another. Leave out a twist that costs clarity.",
     "3. Compare them with the plain subject done very well. Pick what a first-time user understands in five seconds and what makes the main task easier. If the plain subject wins, use that.",
-    "4. World colors are approximate, taken from how the thing usually looks. Look at the real one, then tune them together or choose others.",
+    "4. Open the real thing before you use it. A world described in one line is not a reference yet.",
     "", `See what others did: ${b.galleries.map((g) => `[${g.name}](${g.url})`).join(", ")}. Roll again for new directions, or repeat these with \`--seed ${b.seed}\`.`);
   return out.join("\n");
 }

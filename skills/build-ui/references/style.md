@@ -1,6 +1,6 @@
 # Choosing a style yourself
 
-Color, type, material, shape, picture and motion are your decision, made by looking. Nothing in these skills is a style to follow. The library, the tables and the examples are references, next to everything else on the internet: any site, app, poster, game, film, magazine or shop.
+Color, type, material, shape, picture and motion are your decision, made by looking. Nothing in these skills is a style to follow. Every world, palette, font, layout, product and example in them is extra reference only: search and decide first, then use them to compare, or not at all. They stand next to everything else on the internet: any site, app, poster, game, film, magazine or shop.
 
 No style is forbidden and none is required. Gradients, glass over a gradient, flat color, 3D, photos, drawings, pure type, brutalist, soft, dark, loud, quiet: each is right for some product. A gradient that suits the product beats a "safe" flat color, and the other way round.
 
@@ -8,7 +8,7 @@ No style is forbidden and none is required. Gradients, glass over a gradient, fl
 
 Do this when the content and the layout of the first screen are known, and before you build the rest. Until then the color, type and material rows in `DESIGN.md` may stay open; fill them from the result. If the user already chose a preview, its style is decided: skip the study and improve that one.
 
-1. **Collect widely.** Look at six or more things that feel right for this product, from at least three kinds of place, and not only its own trade. For each, note one thing: this palette, that lettering, this light, that rhythm.
+1. **Collect widely, from the internet first.** Look at six or more things that feel right for this product, from at least three kinds of place, and not only its own trade. For each, note one thing: this palette, that lettering, this light, that rhythm.
 2. **Dress the real first screen in three styles.** Same content and layout idea, real headline, one HTML file each in `.ui/styles/`. They must differ in at least four of these: color and how it is applied (flat, gradient, picture, light), typeface, material (paper, glass, glossy, matte, ink), shape, picture, density. If you like gradients for it, one has a gradient. If all three share a mood, replace one. Finish the first so far that you would show it, then change what carries the style for the others: a rough sketch loses for being rough.
 3. **See them together:** `node <build-ui>/scripts/preview-options.mjs .ui/styles/a.html .ui/styles/b.html .ui/styles/c.html`
 4. **Judge what is in the picture**, not what you meant. Score each from 1 to 5 and write one sentence of evidence per score:

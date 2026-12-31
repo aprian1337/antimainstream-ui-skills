@@ -86,7 +86,7 @@ GitHub shows the code of these files. Download one and open it in a browser, it 
 
 ## The library
 
-Asking a model for creative directions gives you the same five every time. So the directions come from data, outside the model and mostly outside the web:
+The agent finds the style and the fonts itself, on the internet, and chooses by looking at them on the real screen. The library is extra reference for afterwards. Asked for creative directions, a model tends to repeat the same few, so this shelf holds things from outside the model and mostly outside the web:
 
 | | |
 | --- | --- |
@@ -100,7 +100,7 @@ Asking a model for creative directions gives you the same five every time. So th
 node skills/find-ui-references/scripts/library.mjs brief "booking app for a barbershop"
 ```
 
-A brief gives three directions that differ in world, layout, leading color and type: one close to the product, one from next door, one from far away. It remembers what it showed you, so the next run brings new ones. Worlds, layouts and twists alone make 3,859,200 combinations before colors, fonts and products. Many of them are nonsense, and the skill tells the agent how to judge: the world must explain the product and make the task easier, and it has to beat the plain subject done well.
+A brief gives three directions that differ in world, layout and mood: one close to the product, one from next door, one from far away. It names no palette and no font, because a script cannot see what fits. It remembers what it showed you, so the next run brings new ones. Worlds, layouts and twists alone make 3,859,200 combinations before colors, fonts and products. Many of them are nonsense, and the skill tells the agent how to judge: the world must explain the product and make the task easier, and it has to beat the plain subject done well.
 
 ```bash
 node skills/find-ui-references/scripts/library.mjs search "waiting in line"

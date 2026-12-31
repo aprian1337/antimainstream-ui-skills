@@ -1,6 +1,6 @@
 ---
 name: find-ui-references
-description: Find references to base a UI on. Has a searchable offline library of 100 real products with exact colors and 603 visual worlds from outside the web, combines them into fresh design directions, and measures live sites (type, color, spacing, radius, motion). Use before designing any page or app screen, when the user names a site to follow ("like Linear", "copy the feel of this"), asks for design inspiration, Dribbble or Awwwards references, when several creative or unusual design directions are wanted, or when a design feels generic and needs a real source.
+description: Find references to base a UI on. Searches the internet for current products and for the look, measures live sites (type, color, spacing, radius, motion), and has an offline library of 100 real products and 603 visual worlds from outside the web as extra references. Use before designing any page or app screen, when the user names a site to follow ("like Linear", "copy the feel of this"), asks for design inspiration, Dribbble or Awwwards references, when several creative or unusual design directions are wanted, or when a design feels generic and needs a real source.
 license: MIT
 compatibility: The scripts need Node 20 or newer. Measuring live sites also needs Playwright with Chromium and network access; the library needs neither.
 ---
@@ -11,9 +11,9 @@ compatibility: The scripts need Node 20 or newer. Measuring live sites also need
 
 A reference is useful when you can say what it does and build that. "Clean like Stripe" is a mood. "Headline 188px at weight 800, line height 0.88, beside a live character that breaks out of its frame" is a mechanism.
 
-## Suggestions, not orders
+## You choose the style
 
-Everything this skill gives you is material to think with: worlds, palettes, accents, fonts, layouts, twists, motion and products. Take what fits, change it, or leave it. If nothing fits, use nothing and decide yourself. References can come from anywhere on the internet: any site, app, portfolio, game, film title, poster or article, whether or not the library or its gallery list names it. Using the library is optional. A reference that has to be explained to the user was forced in. What the user names is different: that leads.
+The style and the fonts are yours, found on the internet and chosen by looking. The library is extra reference and comes after your own search, never before it. Everything in it is material to think with: worlds, palettes, accents, fonts, layouts, twists, motion and products. Take what fits, change it, or leave it. If nothing fits, use nothing and decide yourself. References can come from anywhere on the internet: any site, app, portfolio, game, film title, poster or article, whether or not the library or its gallery list names it. Using the library is optional. A reference that has to be explained to the user was forced in. What the user names is different: that leads.
 
 ## Which source for which question
 
@@ -21,7 +21,8 @@ Everything this skill gives you is material to think with: worlds, palettes, acc
 | --- | --- |
 | What should it feel like? | The user, first and always |
 | What looks current? | Products launched or redesigned this year, found by searching now |
-| Which direction would nobody else take? | Your own idea, anything on the internet, or the library: `library.mjs brief` |
+| Which style and which fonts? | You decide, from anything on the internet, seen next to each other on the real screen |
+| Is there an angle I have not thought of? | The library, after your own search: `library.mjs brief` |
 | How do people do this task? | Real products, from the live web or the library's `products` |
 | How large, how fast, how much color? | A site you measured with `capture-reference.mjs`, or exact values from the library |
 
@@ -42,7 +43,7 @@ Two to four products in total is usually right. More than that averages out, whi
 
 For how a task works, prefer shipped products, because nobody has used the screens in a concept shot. For looks, motion and type, anything goes: Awwwards and Dribbble, personal sites, experiments, studios. Templates, UI kits and "50 best landing pages" lists pull you back to the average, so open the sites they mention instead.
 
-## 2. Get directions from the library, if it helps
+## 2. Compare with the library, if it helps
 
 The web is full of pages that copied each other, so the first results for a look are often the average. Searching past them works, and the library is another way out. It starts elsewhere: station clocks, nautical charts, batik, chess notation, mixing desks, seismograms. It works offline.
 
@@ -50,7 +51,7 @@ The web is full of pages that copied each other, so the first results for a look
 node <this skill>/scripts/library.mjs brief "booking app for a barbershop"
 ```
 
-You get what everybody does for this kind of product, real things from its world, a first screen only it could have, and three directions: one close, one from next door, one from far away. Each has its own world, layout, twist, colors, type, motion and a real product to behave like. Run it from the project folder. It remembers what it showed in `.ui/library-log.json`, so another run gives new ones. Describe the product in plain English, whatever language the user speaks.
+You get what everybody does for this kind of product, real things from its world, a first screen only it could have, and three directions: one close, one from next door, one from far away. Each has its own world, layout, twist, motion and a real product to behave like. It names no colors and no fonts for your page, because a script cannot see whether they fit. Run it from the project folder. It remembers what it showed in `.ui/library-log.json`, so another run gives new ones. Describe the product in plain English, whatever language the user speaks.
 
 **Judge them, because they are combined by a script.** A direction is good when the world explains the product: a tide table *is* a planner for someone who digs for clams. Fill in "in this world the ___ is our ___" at least twice, with real screens and data. If that takes a stretch, drop it, swap a part, or roll again. Two or three rolls are normal.
 
@@ -60,7 +61,7 @@ You get what everybody does for this kind of product, real things from its world
 
 **The first screen idea and the things from the real world are often worth more than the three directions.** Combine them: the idea gives the page its subject, a direction gives it structure and color.
 
-**Choose the color and the fonts yourself.** The ones in a direction show what could work, and the fonts are matched by a script that has never seen your headline. Keep them only if you would have picked them. The library has a few dozen fonts and there are thousands, so look further, and try candidates on the real headline as the craft guide describes (`../build-ui/references/craft.md`). One warning: agents who choose without looking arrive at warm yellow with near-black ink and the same few fonts again and again. Compare on screen before you settle.
+**Choose the color and the fonts yourself,** by the steps in the craft guide (`../build-ui/references/craft.md`). `--in fonts` searches a list of free ones when you want more candidates. One warning: agents who choose without looking arrive at warm yellow with near-black ink and the same few fonts again and again. Compare on screen before you settle.
 
 **Then go and look at the real thing.** Each world has a source link. Its colors are approximate. The colors of `products` are exact, taken from the version of the design package named there, and all belong to that brand: borrow the relation between them, not the brand.
 

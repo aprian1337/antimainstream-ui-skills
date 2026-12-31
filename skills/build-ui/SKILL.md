@@ -58,13 +58,15 @@ What the user says about their own taste outranks every guideline in these skill
 
 ### 3. Get references
 
-**Browse before you design. This step is not optional for a new page or a redesign,** even when the library already gave a direction you like. Search the web with this year in the query, open at least three recent products or pages close to this task, and look at at least one thing from outside software: an object, a place or a printed piece. Write the links in `DESIGN.md` with what each one gave. If you have no way to browse, say so to the user and in `DESIGN.md`; never describe a page you did not open.
+**Browse before you design. This step is not optional for a new page or a redesign,** and it comes before the library. Search the web with this year in the query, open at least three recent products or pages close to this task, and look at at least one thing from outside software: an object, a place or a printed piece. Write the links in `DESIGN.md` with what each one gave. If you have no way to browse, say so to the user and in `DESIGN.md`; never describe a page you did not open.
 
 No preference from the user means that recent products lead, not that anything goes. Read [references/current.md](references/current.md) for how to find them and how to use glass, depth and other current ingredients well.
 
 Use the `find-ui-references` skill (`../find-ui-references/SKILL.md`). You need two to four real products and, from each, mechanisms you can build, with numbers. The user's own references go first. The rest can be any site or app on the internet, and need not be in the library.
 
-If those do not settle the look, look further on the internet, or run the library that comes with that skill. The library is optional. It suggests three directions that differ in world, layout, color and type, and names the look that everyone else uses, so that you repeat it only on purpose. Use a direction whole, take one part of it, or use none and write your own:
+**Then decide the style yourself:** color, fonts, material, pictures, mood. Take it from what you saw and from this product, not from a list in these skills. Write two or three directions of your own, a sentence each.
+
+Only after that, if you want more to compare with, open the library that comes with that skill. It is a shelf of extra references. It names no fonts and no palette for your page, and using none of it is a normal result:
 
 ```bash
 node <find-ui-references>/scripts/library.mjs brief "what it is and who it is for, in English"
@@ -72,7 +74,7 @@ node <find-ui-references>/scripts/library.mjs brief "what it is and who it is fo
 
 Choose with this rule: the direction must explain the product and make the main task easier to see or do. A theme painted over a normal page does neither, and a clever idea that slows people down fails too. The idea has to shape the structure: picture the page in black and white with one plain font. If nothing of the world is left (a plain list, a grid of equal boxes), it was only paint. Rebuild the part that does the main job as that object works, or drop the direction. If the plain subject beats every direction, use the plain subject. Then look on the internet for how good products handle the core task.
 
-Look before you start on layout, because a direction invented first will quietly bend every reference to fit it. After looking, your own direction is as good as one from the library if it passes the same rule. Never force a reference in just because you found it.
+Look before you start on layout, because a direction invented first will quietly bend every reference to fit it. After looking, your own direction comes first, and one from the library has to beat it by the same rule. Never force a reference in just because you found it.
 
 ### 4. Show previews and let them choose
 
@@ -97,7 +99,7 @@ Pages look generic mostly because they have nothing to show. Before styling, col
 - **Real output of the product:** run it, render it, screenshot it. A working piece of the product beats a picture of it.
 - **Real words:** the user's domain, plausible data with uneven lengths, names that fit the audience. Never invent customers, reviews, usage numbers, prices or promises. If a fact is missing, leave the block out and tell the user. Sample data inside a demo or an empty app is fine when the page says it is sample data.
 - **Pictures:** use the `make-ui-images` skill (`../make-ui-images/SKILL.md`) to suggest, find or make them. A page or a main screen without any picture is usually the reason it looks dull. This includes tools.
-- **Type and icons:** see [references/assets.md](references/assets.md) for free sources and licenses.
+- **Type:** find the fonts yourself, for this style and these words, as "Type" in [references/craft.md](references/craft.md) says. **Icons:** see [references/assets.md](references/assets.md) for free sources and licenses.
 
 ### 7. Build
 
@@ -110,7 +112,7 @@ Build the hardest, most specific screen first, then the ones that borrow from it
 
 Build every state a person can reach: loading, empty, error, long text, one item, many items. Use real elements for controls, and make each control do something.
 
-**Make the first screen in this order.** Skipping to CSS boxes and text is how a good idea turns into a flat page:
+**Make the first screen in this order.** Skipping to CSS boxes and text is how a good idea turns into a flat page. The order prescribes no style: the "object" may be a photo, a map, a drawing or huge type, and flat color is fine when the picture is strong:
 
 1. **Name the object that does the main job,** and say what each part of it means: "a shell is Rp 10,000, a full hollow has not paid, the far hollow is the balance". If a part means nothing, leave it out. If the main action is not something you do to the object, choose another object.
 2. **Render it as a thing, large.** At least half the first screen on desktop, or the whole width on a phone. Material, one light, shadow, and an edge you want to touch. Pick the tool by the object: canvas or SVG for flat and turned things, three.js for carved or piled ones, a photo or generated picture when drawing would look crude. Not a grid of bordered boxes named after it.

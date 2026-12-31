@@ -32,7 +32,7 @@ These have no exceptions.
 
 - The first screen shows the product doing its job, with plausible data, not a sentence about it.
 - Every color, font, effect and animation has a reason you can say in a few words. "Modern", "clean" and "premium" are not reasons.
-- Choose the typeface by setting the real headline in at least three candidates and looking.
+- Find the typeface yourself, after the style is settled: set the real headline and numbers in at least four candidates over the real page, and look.
 - Space, size and contrast build the hierarchy before boxes, badges and icons do.
 - One thing carries the richness. The controls around it stay quiet.
 - Include empty, loading, error and long-content states, a phone layout, keyboard focus, readable contrast and reduced motion.

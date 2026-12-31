@@ -13,9 +13,16 @@ Squint at the screen. One thing should stay readable, and it should be the thing
 
 ## Type
 
-- Choose the typeface yourself. Any family is open to you if its license allows web use: Google Fonts, Fontshare, Fontsource, an independent foundry, or one the user owns. The fonts in the library and in a brief are examples, and you may ignore them.
-- Say in one line how the product should sound, then find at least three real candidates that differ in shape. Set the real headline in each, at its real size and in the page colors, take one screenshot and choose by looking. A font picked by name alone is usually the one every generated page has.
-- Judge the letters that are really in the headline and in the product name. If none of the candidates makes you look twice, look for others. A plain family is right when something else on the page is the voice.
+**Find the fonts yourself, last.** Settle the style and the main picture first, because a font is right or wrong only next to them. No script or list picks it for you, and the font list in the library is one more place to look, no better than any other.
+
+1. **Look at what the style really uses.** Open real examples of it (signs, packaging, posters, sites, film titles) and describe the letters you see: width, weight, contrast between thick and thin, slant, how the corners end, how the numbers look.
+2. **Search the internet for those traits,** not for "best fonts". Browse Google Fonts by feeling and shape, Fontshare, Fontsource, independent foundries, and Fonts In Use for what others set in this setting. Any family is open to you if its license allows web use.
+3. **Set at least four candidates in the real page,** not on a white sheet: the real headline, the real numbers and one button, over the real picture and colors, at the real size. One of them comes from outside the family you first thought of. Take one screenshot of all of them.
+4. **Judge by looking.** Does it belong to the same world as the picture? Would it still fit if this were a serious moment for the user? Is every letter and number readable, including Rp, €, accents and long words in the user's language? Reject one that only illustrates the theme: a font named after the subject is usually a costume.
+5. **If none fits, search again.** Do not settle for the least bad. A plain family is right when something else on the page is the voice.
+
+Write the choice, what it was compared with and why it won in `DESIGN.md`. Then check the last page you made: the same font twice needs a reason.
+
 - One display family and one text family are usually enough. One family with a wide range can do both, and a third needs a job of its own.
 - Large type needs tighter tracking (about -0.02 to -0.05em) and line height near 0.9 to 1.1. Body text wants 1.45 to 1.65 and 45 to 75 characters a line.
 - Set display size from the longest real headline and test it at 390px. Short headlines can be enormous, long ones cannot.

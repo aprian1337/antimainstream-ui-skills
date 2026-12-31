@@ -287,7 +287,7 @@ test("every reference in the library is complete and has a source", () => {
 });
 
 test("a brief knows the product and gives different directions, every time", async () => {
-  const kinds = { "booking app for a barbershop": "barbershop", "plant shop": "plants", "podcast player": "podcast", "personal budget tracker": "budget", "rooms to rent for students": "real-estate", "dental clinic front desk": "clinic", "restaurant menu": "restaurant", "train times": "transport", "a small laundry where customers follow their wash": "laundry" };
+  const kinds = { "booking app for a barbershop": "barbershop", "plant shop": "plants", "podcast player": "podcast", "personal budget tracker": "budget", "rooms to rent for students": "real-estate", "dental clinic front desk": "clinic", "restaurant menu": "restaurant", "train times": "transport", "appointment booking for a neighborhood barbershop": "barbershop", "neighborhood dues and spending for a treasurer": "community-cash", "a small laundry where customers follow their wash": "laundry" };
   await Promise.all(Object.entries(kinds).map(async ([request, kind]) => {
     const cwd = temp();
     const seen = new Set();
@@ -297,10 +297,6 @@ test("a brief knows the product and gives different directions, every time", asy
       const brief = JSON.parse(stdout);
       assert.equal(brief.kind.id, kind, request);
       assert.equal(brief.directions.length, 3);
-      for (const d of brief.directions.filter((x) => x.display.tags.includes("novelty"))) {
-        const asked = d.display.tags.some((t) => t !== "novelty" && d.world.type.toLowerCase().includes(t));
-        assert.ok(asked, `${request}: ${d.display.id} offered for "${d.world.type}"`);
-      }
       assert.equal(new Set(brief.sparks.map((s) => s.kind)).size, 3, `${request}: wild leads`);
       assert.equal(new Set(brief.directions.map((d) => d.world.family)).size, 3, `${request}: same family twice`);
       const hues = brief.directions.map((d) => d.colors.hue).filter((h) => h !== null);
@@ -322,8 +318,9 @@ test("the library answers in words and repeats a brief from its seed", async () 
   const [one, two] = [await again(), await again()];
   assert.equal(one.stdout, two.stdout);
   assert.match(one.stdout, /What everybody does\. Do it much better/);
-  assert.match(one.stdout, /Everything above is a suggestion/);
-  assert.match(one.stdout, /Choose your own fonts/);
+  assert.match(one.stdout, /not a style to follow/);
+  // The agent finds its own fonts and colors, so a brief never names any.
+  assert.doesNotMatch(one.stdout, /#[0-9a-f]{6}|\*\*(Type|Color)/i);
   assert.ok(!existsSync(path.join(cwd, ".ui")));
   const search = await run(library, ["search", "waiting in line", "--in", "worlds"], cwd);
   assert.equal(search.code, 0);
