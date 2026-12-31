@@ -2,7 +2,7 @@
 
 ## 1.4.0
 
-- Much bigger library: 603 worlds (was 114), 100 products (40), 88 kinds of product (66), 80 layouts (24), 80 twists (20), 316 free fonts (54) and 61 galleries (20).
+- Much bigger library: 603 worlds (was 114), 100 products (40), 89 kinds of product (66), 80 layouts (24), 80 twists (20), 316 free fonts (54) and 61 galleries (20).
 - New wild layer: 2,187 references known by name, kind and Wikipedia link. Every brief hands out three, and `search --in wild` finds them.
 - `build-ui` now requires browsing before a new page or a redesign, and writing the links in `DESIGN.md`.
 

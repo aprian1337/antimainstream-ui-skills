@@ -92,7 +92,7 @@ Asking a model for creative directions gives you the same five every time. So th
 | --- | --- |
 | **603 worlds** | Station clocks, nautical charts, batik, chess notation, mixing desks, seismographs, pecel lele banners. Each says how it looks, how it could work as an interface, its colors, type, motion and a source to look at |
 | **100 products** | From GitHub to Swiss railways and the Financial Times. The colors are read from their published design packages, with the version, and [a script](tools/check-library.mjs) checks every one |
-| **88 kinds of product** | What everybody does (so you repeat it only on purpose), real things from that trade, and a first screen only it could have |
+| **89 kinds of product** | What everybody does (so you repeat it only on purpose), real things from that trade, and a first screen only it could have |
 | **2,187 wild leads** | Only a name, a kind and a link, from glass art to musical notation. Each brief hands out three, so the agent has to go and look |
 | **80 layouts, 80 twists, 316 free fonts, 61 galleries** | To combine, and to look further |
 

@@ -271,8 +271,11 @@ export function semantics() {
   for (const el of document.querySelectorAll("body, h1, h2, h3, p, a, button, code, input")) {
     if (ui.shown(el) && !ui.inPreview(el)) families.add(getComputedStyle(el).fontFamily.split(",")[0].trim());
   }
+  // A family used only in bold has no regular face to probe, so a face that did load settles it.
+  const bare = (family) => family.replace(/["']/g, "");
+  const loaded = new Set([...document.fonts].filter((face) => face.status === "loaded").map((face) => bare(face.family)));
   for (const family of families) {
-    if (generic.test(family.replace(/["']/g, ""))) continue;
+    if (generic.test(bare(family)) || loaded.has(bare(family))) continue;
     if (width(`${family}, monospace`) === width("monospace") && width(`${family}, serif`) === width("serif")) out.fonts.push(family);
   }
   probe.remove();

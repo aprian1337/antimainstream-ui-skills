@@ -70,7 +70,7 @@ If those do not settle the look, look further on the internet, or run the librar
 node <find-ui-references>/scripts/library.mjs brief "what it is and who it is for, in English"
 ```
 
-Choose with this rule: the direction must explain the product and make the main task easier to see or do. A theme painted over a normal page does neither, and a clever idea that slows people down fails too. If the plain subject beats every direction, use the plain subject. Then look on the internet for how good products handle the core task.
+Choose with this rule: the direction must explain the product and make the main task easier to see or do. A theme painted over a normal page does neither, and a clever idea that slows people down fails too. The idea has to shape the structure: picture the page in black and white with one plain font. If nothing of the world is left (a plain list, a grid of equal boxes), it was only paint. Rebuild the part that does the main job as that object works, or drop the direction. If the plain subject beats every direction, use the plain subject. Then look on the internet for how good products handle the core task.
 
 Look before you start on layout, because a direction invented first will quietly bend every reference to fit it. After looking, your own direction is as good as one from the library if it passes the same rule. Never force a reference in just because you found it.
 

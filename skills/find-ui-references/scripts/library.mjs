@@ -120,7 +120,8 @@ const readLog = (file) => { try { return JSON.parse(readFileSync(file, "utf8"));
 // ---------- brief ----------
 
 function brief(request, { directions = 3, seed = `${Date.now()}${Math.random()}`, logFile = ".ui/library-log.json" } = {}) {
-  const random = randomFrom(seed);
+  // The request is part of the seed, so two products never draw the same leads from one seed.
+  const random = randomFrom(`${seed} ${request}`);
   // "Plant shop" is about plants first. Kinds that fit any trade only win when nothing more exact does.
   const hits = indexOf(lib.kinds.map(({ id, name, tags, things }) => ({ id, name, tags, things })))(request).map((hit) => ({ ...hit, item: lib.kinds.find((k) => k.id === hit.item.id) })).map((hit) => ({ ...hit, score: hit.item.general ? hit.score * 0.5 : hit.score })).sort((a, b) => b.score - a.score);
   const kind = hits[0]?.item;
@@ -145,8 +146,10 @@ function brief(request, { directions = 3, seed = `${Date.now()}${Math.random()}`
   const layouts = indexOf(lib.compositions)(topic).map((hit) => hit.item);
   const kin = [...new Set([...products, ...indexOf(lib.products)(topic).map((hit) => hit.item)])].slice(0, 8);
   const faces = lib.fonts.filter((f) => !f.tags.some((t) => ["avoid by default", "one script only"].includes(t)));
-  // A gimmick face is offered only when the lettering of the world asks for it by name.
-  const suits = (f, world) => !f.tags.includes("novelty") || f.tags.some((t) => t !== "novelty" && new RegExp(`\\b${t}\\b`, "i").test(world.type));
+  // A gimmick face is offered only when the lettering of the world asks for it by name,
+  // and a handwritten one only when that lettering is made by hand.
+  const handmade = /hand|script|brush|chalk|marker|pencil|written|cursive|calligraph/i;
+  const suits = (f, world) => (f.kind !== "hand" || handmade.test(world.type)) && (!f.tags.includes("novelty") || f.tags.some((t) => t !== "novelty" && new RegExp(`\\b${t}\\b`, "i").test(world.type)));
   const isText = (f) => ["sans", "serif"].includes(f.kind) && f.tags.some((t) => /text|apps|reading|education|news|documents|public service|articles|tools/.test(t));
 
   const sources = [
@@ -210,7 +213,7 @@ function briefText(b) {
     if (b.loose) out.push(`**Loose match:** the closest kind in the library is "${b.kind.name}", and that may not be this product. If the lines below miss what it is really for, ignore them and the directions, and start from what only this product can show.`);
     out.push(`**What everybody does. Do it much better, or do something else:** ${b.kind.usual}.`);
     if (b.second) out.push(`**And for ${b.second.name.toLowerCase()}:** ${b.second.usual}.`);
-    out.push(`**Things from its real world:** ${[...b.kind.things, ...(b.second?.things ?? [])].join(", ")}.`);
+    out.push(`**Things from its real world:** ${[...new Set([...b.kind.things, ...(b.second?.things ?? [])])].join(", ")}.`);
     out.push(`**A first screen only this product could have:** ${b.kind.hero}.${b.second ? ` Or: ${b.second.hero}.` : ""}`);
   } else out.push("No kind of product in the library matches these words, so the first direction is not a close one. Try plainer English, or write down yourself what everybody does for this product, five real things from its world, and a first screen only it could have.");
   b.directions.forEach((d, i) => {
