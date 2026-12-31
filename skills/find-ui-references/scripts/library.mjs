@@ -145,6 +145,8 @@ function brief(request, { directions = 3, seed = `${Date.now()}${Math.random()}`
   const layouts = indexOf(lib.compositions)(topic).map((hit) => hit.item);
   const kin = [...new Set([...products, ...indexOf(lib.products)(topic).map((hit) => hit.item)])].slice(0, 8);
   const faces = lib.fonts.filter((f) => !f.tags.some((t) => ["avoid by default", "one script only"].includes(t)));
+  // A gimmick face is offered only when the lettering of the world asks for it by name.
+  const suits = (f, world) => !f.tags.includes("novelty") || f.tags.some((t) => t !== "novelty" && new RegExp(`\\b${t}\\b`, "i").test(world.type));
   const isText = (f) => ["sans", "serif"].includes(f.kind) && f.tags.some((t) => /text|apps|reading|education|news|documents|public service|articles|tools/.test(t));
 
   const sources = [
@@ -178,7 +180,8 @@ function brief(request, { directions = 3, seed = `${Date.now()}${Math.random()}`
     const layout = take(i % 3 < 2 && suited.length ? suited : lib.compositions);
     const twist = take(lib.twists);
     const product = take(kin.length ? kin : lib.products);
-    const display = take(fresh(indexOf(faces.filter((f) => !isText(f) || f.kind === "serif"))(`${world.type} ${world.tags.join(" ")} ${world.look}`).map((hit) => hit.item)).slice(0, 5)) ?? take(faces);
+    const usable = faces.filter((f) => suits(f, world));
+    const display = take(fresh(indexOf(usable.filter((f) => !isText(f) || f.kind === "serif"))(`${world.type} ${world.tags.join(" ")} ${world.look}`).map((hit) => hit.item)).slice(0, 5)) ?? take(usable);
     const text = take(faces.filter((f) => isText(f) && f.id !== display.id));
     ids.push(world.id, layout.id, twist.id, product.id, display.id, text.id);
     result.push({ distance, why, world, layout, twist, product, display, text, colors });

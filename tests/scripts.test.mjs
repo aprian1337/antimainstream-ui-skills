@@ -297,6 +297,10 @@ test("a brief knows the product and gives different directions, every time", asy
       const brief = JSON.parse(stdout);
       assert.equal(brief.kind.id, kind, request);
       assert.equal(brief.directions.length, 3);
+      for (const d of brief.directions.filter((x) => x.display.tags.includes("novelty"))) {
+        const asked = d.display.tags.some((t) => t !== "novelty" && d.world.type.toLowerCase().includes(t));
+        assert.ok(asked, `${request}: ${d.display.id} offered for "${d.world.type}"`);
+      }
       assert.equal(new Set(brief.sparks.map((s) => s.kind)).size, 3, `${request}: wild leads`);
       assert.equal(new Set(brief.directions.map((d) => d.world.family)).size, 3, `${request}: same family twice`);
       const hues = brief.directions.map((d) => d.colors.hue).filter((h) => h !== null);
