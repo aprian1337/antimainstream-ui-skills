@@ -6,16 +6,18 @@ license: MIT
 
 # No slop
 
-Slop is what comes out when nobody chose: the most likely word, color, layout or abstraction. It looks different from model to model and changes with every release, so do not rely on a list of banned things. Run the four steps, then the rules for what you are making.
+Slop is what comes out when nobody chose: the most likely word, color, layout or abstraction. It looks different from model to model and changes with every release, so do not rely on a list of banned things. Run the five steps, then the rules for what you are making.
 
 Order when rules collide: what the user asked for, then truth, then whether it works, then everything here. An existing brand, style guide or codebase convention beats a default below.
 
-## Four steps
+## Five steps
 
 1. **Aim.** Before writing, say in one line who this is for and what they need to do with it. If you cannot, ask.
 2. **Name your default.** Note the first thing you would produce: the palette, the opening sentence, the structure. Keep it only if it wins against one real alternative for this reader.
 3. **Swap test.** Move the result to another product, repo or question. Whatever still fits there says nothing. Replace it with a fact, or delete it.
 4. **Do not flee to the next default.** Removing one habit usually installs its neighbor (purple gradient to cream and serif, "seamless" to "effortless", bullet lists to three tidy paragraphs). Run step 2 again on the replacement.
+
+5. **Put something in its place.** These rules only remove, and a page with nothing wrong and nothing in it is the most common slop of all. In a new interface, each removal pays for something made for this product: a picture, a working object, a better figure. "Clean" is not a result.
 
 ## Truth
 
@@ -39,7 +41,7 @@ If the `build-ui` and `check-ui` skills are installed, use them to design and to
 
 ## Style
 
-These read as generated at a glance. Use one only when the user asks for it or it carries real information that nothing quieter could.
+These read as generated at a glance. The list is about habits, not about being quiet: light, texture, depth, strong color and large pictures are welcome. Use one only when the user asks for it or it carries real information that nothing quieter could.
 
 - Pills and chips with a bullet dot, and "New" or "Beta" capsules. State the status in words.
 - A small pill or tracked uppercase label above a heading.

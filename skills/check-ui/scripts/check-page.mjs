@@ -102,8 +102,12 @@ async function measureColor(png) {
     let tinted = 0; // Dusty colors count when they fill the screen.
     let paper = 0;
     let blue = 0;
+    // Share of the picture in its three most common exact colors. Light, texture and photos spread colors out; plain fills do not.
+    const counts = new Map();
     for (let i = 0; i < px.length; i += 4) {
       const [r, g, b] = [px[i], px[i + 1], px[i + 2]];
+      const key = (r << 16) | (g << 8) | b;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
       const spread = Math.max(r, g, b) - Math.min(r, g, b);
       if (spread >= 60) vivid++;
       if (spread >= 40) tinted++;
@@ -113,7 +117,8 @@ async function measureColor(png) {
       if (Math.min(r, g, b) > 225 && r - b >= 3 && r - b <= 30) paper++;
     }
     const total = px.length / 4;
-    return { vivid: (vivid / total) * 100, tinted: (tinted / total) * 100, paper: (paper / total) * 100, blue: (blue / total) * 100 };
+    const flat = [...counts.values()].sort((a, b) => b - a).slice(0, 3).reduce((sum, n) => sum + n, 0);
+    return { flat: (flat / total) * 100, vivid: (vivid / total) * 100, tinted: (tinted / total) * 100, paper: (paper / total) * 100, blue: (blue / total) * 100 };
   }, png.toString("base64"));
   await page.close();
   return result;
@@ -137,8 +142,9 @@ async function checkView(url, name, width, theme) {
     if (i < 8) {
       const png = await page.screenshot({ path: path.join(dir, `${width}-${theme}-${i + 1}.png`) });
       if (!i && width === Math.max(...widths)) {
-        const { vivid, tinted, paper, blue } = await measureColor(png);
+        const { vivid, tinted, paper, blue, flat } = await measureColor(png);
         if (vivid < 3 && tinted < 25) findings.add("tell", "colorless", "Almost no strong color on the first screen. Calm on purpose, or unfinished?", `${tag} ${name}: ${vivid.toFixed(1)}% of the picture`);
+        if (flat > 75) findings.add("tell", "flat", "The first screen is nearly all plain fills. Is there a picture or an object doing the work, or was everything only removed?", `${tag} ${name}: ${Math.round(flat)}% of the picture in three colors`);
         if (paper > 45) findings.add("tell", "warm-paper", "Most of the screen is warm off-white, a common choice. Did it win against other palettes on screen?", `${tag} ${name}: ${Math.round(paper)}% of the picture`);
         if (blue > 12) findings.add("tell", "stock-blue", "Royal blue or indigo fills the screen, a common choice. Did it win against other palettes on screen?", `${tag} ${name}: ${Math.round(blue)}% of the picture`);
       }

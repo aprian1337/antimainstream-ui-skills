@@ -110,6 +110,17 @@ Build the hardest, most specific screen first, then the ones that borrow from it
 
 Build every state a person can reach: loading, empty, error, long text, one item, many items. Use real elements for controls, and make each control do something.
 
+**Make the first screen in this order.** Skipping to CSS boxes and text is how a good idea turns into a flat page:
+
+1. **Name the object that does the main job,** and say what each part of it means: "a shell is Rp 10,000, a full hollow has not paid, the far hollow is the balance". If a part means nothing, leave it out. If the main action is not something you do to the object, choose another object.
+2. **Render it as a thing, large.** At least half the first screen on desktop, or the whole width on a phone. Material, one light, shadow, and an edge you want to touch. Pick the tool by the object: canvas or SVG for flat and turned things, three.js for carved or piled ones, a photo or generated picture when drawing would look crude. Not a grid of bordered boxes named after it.
+3. **Move it the way it really moves.** Shells drop, a pole turns, a cord hangs and swings. That movement is the feedback for the main action.
+4. **Give it a place:** a wall, a floor, a table, a sky. Quiet the part behind words.
+5. **Lay the real page over it.** Real buttons and inputs on top, keyboard included, and labels that nothing passes in front of.
+6. **Look at every state, not only the first.** Do the main action, then take the screenshot again on desktop and phone. Longer words after success are what collide with the picture.
+
+This is for first screens, landing pages and small tools. In a dense work tool the object can be the one main view, and tables stay tables. An existing design system still wins.
+
 ### 8. Check, compare, fix
 
 Use the `check-ui` skill (`../check-ui/SKILL.md`). It has two halves and you need both: scripts find what is broken, and your own eyes compare the screenshots with the references. A page that passes the scripts can still be dull.
@@ -129,6 +140,7 @@ Say what you built, which references it follows and what came from each, what yo
 | Clever but tiring, or odd for its subject | Being different came before the task and the subject | Go back to the natural look of the subject and make that one excellent |
 | Looks a few years old | The references came from memory | Search for products redesigned this year, and read current.md |
 | Monotonous | One background, one width and one arrangement all the way down | "Not monotonous" in style.md |
+| Flat, though no rule is broken | Things were removed and nothing was made | Start again from "Make the first screen in this order" in step 7. More polish on boxes will not help |
 | Busy | Color, borders and labels all compete | Remove color from controls, then borders, then labels |
 | Reference looks better and you cannot say why | You copied the look, not the numbers | Measure both and compare sizes, weights, space and image area |
 | User says "still slop" | You are adjusting your own idea | Go back to step 4 with three new ideas, and ask which site they wish it looked like. Do not polish |

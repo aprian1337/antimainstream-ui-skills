@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 // Matters of taste. Each one alone is a normal choice, so it is a question and never fails the check.
 const STYLE = new Set(["gradient-text", "purple-gradient", "stock-gradient", "glass", "accent-word", "all-centered", "one-radius", "radius-sprawl", "stock-type",
-  "cream-and-serif", "black-and-acid", "mono-labels", "numbered-markers", "hairlines", "icon-card-grid", "eyebrow", "colorless", "warm-paper", "stock-blue"]);
+  "cream-and-serif", "black-and-acid", "mono-labels", "numbered-markers", "hairlines", "icon-card-grid", "eyebrow", "colorless", "flat", "warm-paper", "stock-blue"]);
 const TOO_MANY = 4;
 
 /** ui-check.json: { "allow": [{ "rule": "gradient-text", "reason": "..." }], "ignore": ["path part"] } */
