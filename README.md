@@ -238,6 +238,8 @@ Pages that still came out generic are the most useful thing you can send. See [C
 
 ## Credits and license
 
+Made by [Dwiky Aprian Ashari](https://aprian1337.dev), a software engineer. His own site was built with these skills.
+
 The no slop rules are written for this project. [anti-slop](https://github.com/miqdadbadjuber/anti-slop) and [unslop](https://github.com/heydamir/unslop) were read as references, and no text was copied.
 
 The idea of a searchable design library inside a skill comes from [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). No data was taken from it.
