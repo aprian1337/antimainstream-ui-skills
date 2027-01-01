@@ -10,7 +10,7 @@ Ask the user before you design. Some want it flat, some want glass, some have a 
 
 **Make the options for this app.** Think about who uses it, where, and what they look at longest, and do a quick search if you can. Then write three styles that would each really work for it. There is no fixed menu: "flat, glass, 3D" for every app is a template too. The three differ in how the surface is made (flat shapes, glass over color, photos, drawn or rendered objects, pure type, paper and ink), not only in color.
 
-**Write what they will see, in their language.** Each option has a short plain name and one sentence about this app in that style. People know the word "flat", but not what you would do with it. No option is there to lose.
+**Write what they will see, in their language.** Each option has a short plain name and one sentence about this app in that style. People know the word "flat", but not what you would do with it. No option is there to lose. Everything goes in the language the user writes in, and as casual or formal as they are: the question, the names, "recommended", the reason and "you choose". If they mix languages, follow the main one. The example below is in English only because this file is.
 
 **Recommend one** and put it first, with a reason that comes from the app and not from fashion. Also say honestly what another one does better.
 
