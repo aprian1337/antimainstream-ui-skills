@@ -41,7 +41,7 @@ For a small fix, skip to step 6, follow the existing system, then run step 8 on 
 For a new page or a redesign, ask before you design. The user knows things no search will find, and a wrong direction costs them a whole round. Ask once, in one message, in their language, using the question tool if you have one. Skip whatever they already told you.
 
 1. **How to choose:** "Shall I first show you at least three previews to pick from, or go straight ahead with the one I recommend?" Always ask this one, unless they already said it.
-2. **Style:** "Which style do you want?" Offer three made for this app, one of them recommended, plus "you choose", and say that they can also describe their own. Always ask this one too, unless they already said it. How to write the options: [references/style.md](references/style.md), "Offer styles".
+2. **Style:** "Which style do you want?" Offer three made for this app, one of them recommended (an option may combine two styles when that serves the app), plus "you choose", and say that they can also describe their own. Always ask this one too, unless they already said it. How to write the options: [references/style.md](references/style.md), "Offer styles".
 3. **References:** "Which sites or apps should this feel like? Links or screenshots are best. If you have none, I will look for some that fit."
 4. **Limits:** logo, colors, fonts, photos or content that must be used, and anything they dislike.
 5. **Feeling, only if the style does not settle it and it changes the work:** light or dark, how much motion, phone or desktop first.

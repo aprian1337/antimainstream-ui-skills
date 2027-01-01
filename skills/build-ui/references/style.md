@@ -14,6 +14,8 @@ Ask the user before you design. Some want it flat, some want glass, some have a 
 
 **Recommend one** and put it first, with a reason that comes from the app and not from fashion. Also say honestly what another one does better.
 
+**An option may combine styles,** the recommended one too, when each part has its own job: "flat screens for the daily work, one rendered object on the first screen" or "photo behind, glass only for the player". Name what leads and where the other one appears. Two is usually enough. Do not combine because you cannot decide: if both want the same surface, pick one. The user may combine as well ("1 with the numbers of 3"). If the parts fight, say so and offer the nearest mix that works.
+
 **Always leave two ways out:** "you choose", and describing it themselves in their own words, with a link or a screenshot. If the question tool has its own free text field, that is the second one, so do not spend an option on it. Say in the question that they can use it.
 
 Example, for an app that tells fishermen when the tide turns:
