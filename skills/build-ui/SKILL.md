@@ -41,9 +41,10 @@ For a small fix, skip to step 6, follow the existing system, then run step 8 on 
 For a new page or a redesign, ask before you design. The user knows things no search will find, and a wrong direction costs them a whole round. Ask once, in one message, in their language, using the question tool if you have one. Skip whatever they already told you.
 
 1. **How to choose:** "Shall I first show you at least three previews to pick from, or go straight ahead with the one I recommend?" Always ask this one, unless they already said it.
-2. **References:** "Which sites or apps should this feel like? Links or screenshots are best. If you have none, I will look for some that fit."
-3. **Limits:** logo, colors, fonts, photos or content that must be used, and anything they dislike.
-4. **Feeling, only if it changes the work:** light or dark, calm or bold, how much motion, phone or desktop first.
+2. **Style:** "Which style do you want?" Offer three made for this app, one of them recommended, plus "you choose", and say that they can also describe their own. Always ask this one too, unless they already said it. How to write the options: [references/style.md](references/style.md), "Offer styles".
+3. **References:** "Which sites or apps should this feel like? Links or screenshots are best. If you have none, I will look for some that fit."
+4. **Limits:** logo, colors, fonts, photos or content that must be used, and anything they dislike.
+5. **Feeling, only if the style does not settle it and it changes the work:** light or dark, how much motion, phone or desktop first.
 
 Then follow the answers:
 
@@ -51,6 +52,9 @@ Then follow the answers:
 | --- | --- |
 | "Show me previews" | Steps 3 and 4, then wait for their choice |
 | "Go with your recommendation", "up to you", or nobody is there to answer | Find out what good products of this kind look like this year ([references/current.md](references/current.md)), then compare at least two directions: the natural look of the subject done very well, and one less expected. Take the one that serves the task and the subject best, and the natural one when it is close. Say what you chose and why, skip step 4, and go on |
+| A style from your options | It is decided. Research, previews and the style study stay inside it: compare three good versions of that style, not three other styles |
+| A style in their own words | Same, and their words win over your options. Repeat it in one sentence with what they will see, and go on. Ask one question back only if it could mean two different looks |
+| "You choose" for the style | Use the one you recommended, unless the research or the style study shows a better one. Then say so |
 | References | Those lead. Measure them first, and search only for what they do not cover |
 | A preference but no references | Search for products that already look and work that way, and show which you picked |
 
@@ -64,7 +68,7 @@ No preference from the user means that recent products lead, not that anything g
 
 Use the `find-ui-references` skill (`../find-ui-references/SKILL.md`). You need two to four real products and, from each, mechanisms you can build, with numbers. The user's own references go first. The rest can be any site or app on the internet, and need not be in the library.
 
-**Then decide the style yourself:** color, fonts, material, pictures, mood. Take it from what you saw and from this product, not from a list in these skills. Write two or three directions of your own, a sentence each.
+**Then settle the style.** If the user chose or described one, that is it, and you find the best version of it. If they left it to you, decide yourself: color, fonts, material, pictures, mood. Take it from what you saw and from this product, not from a list in these skills. Write two or three directions of your own, a sentence each.
 
 Only after that, if you want more to compare with, open the library that comes with that skill. It is a shelf of extra references. It names no fonts and no palette for your page, and using none of it is a normal result:
 
@@ -105,14 +109,14 @@ Pages look generic mostly because they have nothing to show. Before styling, col
 
 Build the hardest, most specific screen first, then the ones that borrow from it. Do not go on to the second until the first would stop someone scrolling: "Finish" in craft.md says how to get there.
 
-- Before the second screen, make the style study in [references/style.md](references/style.md): the real first screen in three styles, seen side by side and judged. The style is your decision, from anywhere on the internet. Nothing in these skills prescribes one, and no look is off limits.
+- Before the second screen, make the style study in [references/style.md](references/style.md): the real first screen in three styles, seen side by side and judged. If the user chose a style, these are three versions of that style. Otherwise the style is your decision, from anywhere on the internet. Nothing in these skills prescribes one, and no look is off limits.
 - Read [references/craft.md](references/craft.md) for type, color, space, layout and words.
 - For tools, dashboards, editors, forms and settings, also read [references/app-screens.md](references/app-screens.md).
 - For anything that moves, use the `add-ui-motion` skill (`../add-ui-motion/SKILL.md`). Plan motion with the layout, because it changes the markup.
 
 Build every state a person can reach: loading, empty, error, long text, one item, many items. Use real elements for controls, and make each control do something.
 
-**Make the first screen in this order.** Skipping to CSS boxes and text is how a good idea turns into a flat page. The order prescribes no style: the "object" may be a photo, a map, a drawing or huge type, and flat color is fine when the picture is strong:
+**Make the first screen in this order.** Skipping to CSS boxes and text is how a good idea turns into a flat page. The order prescribes no style, and the one the user chose wins over it. Someone who asked for flat gets flat shapes, strong color and good type, with no added shadows or materials. The "object" may be a photo, a map, a drawing or huge type, and flat color is fine when the picture is strong:
 
 1. **Name the object that does the main job,** and say what each part of it means: "a shell is Rp 10,000, a full hollow has not paid, the far hollow is the balance". If a part means nothing, leave it out. If the main action is not something you do to the object, choose another object.
 2. **Render it as a thing, large.** At least half the first screen on desktop, or the whole width on a phone. Material, one light, shadow, and an edge you want to touch. Pick the tool by the object: canvas or SVG for flat and turned things, three.js for carved or piled ones, a photo or generated picture when drawing would look crude. Not a grid of bordered boxes named after it.

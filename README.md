@@ -154,6 +154,7 @@ Ask the way you always do: "build a landing page for my bakery", "this dashboard
 The agent first asks you a few things:
 
 - **Do you want to choose from previews, or go with its recommendation?**
+- **Which style do you want?** It offers three that suit your app and recommends one, for example flat, glass or something drawn. You can also let it choose, or describe your own.
 - **Which sites or apps should it feel like?** Links or screenshots. If you have none, it searches for products that fit what you need and tells you which ones it picked.
 - **What has to stay, and what do you dislike?**
 
