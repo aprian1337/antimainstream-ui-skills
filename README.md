@@ -154,6 +154,7 @@ Ask the way you always do: "build a landing page for my bakery", "this dashboard
 The agent first asks you a few things:
 
 - **Do you want to choose from previews, or go with its recommendation?**
+- **Is there a logo?** If not, it offers to make a real logo or brand first, or to set the name in type for now.
 - **Which style do you want?** It offers three that suit your app and recommends one, for example flat, glass or something drawn. You can also let it choose, or describe your own.
 - **Which sites or apps should it feel like?** Links or screenshots. If you have none, it searches for products that fit what you need and tells you which ones it picked.
 - **What has to stay, and what do you dislike?**
@@ -174,13 +175,13 @@ The library, the references and the numbers in the skills are suggestions. Refer
 
 | Skill | What it does |
 | --- | --- |
-| [`build-ui`](skills/build-ui/SKILL.md) | The whole job, from questions to handing over. Start here |
+| [`build-ui`](skills/build-ui/SKILL.md) | The main skill: the whole job, from questions to handing over. It brings in the others when a step needs them, so this is the only one you call |
 | [`find-ui-references`](skills/find-ui-references/SKILL.md) | The library, a script that measures live sites, and how to turn both into things you can build |
 | [`make-ui-images`](skills/make-ui-images/SKILL.md) | Suggests pictures that fit, finds free ones and keeps the credits, or renders 3D objects from code |
 | [`make-brand`](skills/make-brand/SKILL.md) | A brand from one idea: what it stands for, logo, colors, type, voice, favicon, app icon and icons, tested small and in one color |
 | [`add-ui-motion`](skills/add-ui-motion/SKILL.md) | Motion that explains something and does not crash phones, with code |
 | [`check-ui`](skills/check-ui/SKILL.md) | Tests the page in a real browser, then compares it with the references |
-| [`no-slop`](skills/no-slop/SKILL.md) | The rules against filler that the other five read first |
+| [`no-slop`](skills/no-slop/SKILL.md) | The rules against filler that the other six read first |
 
 The scripts also work on their own:
 

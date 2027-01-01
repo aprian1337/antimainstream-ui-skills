@@ -1,6 +1,6 @@
 ---
 name: build-ui
-description: Design and build web interfaces that look like a real product team made them, by learning from how real products solve the same problem and making deliberate choices of its own instead of falling back on defaults. Use for any landing page, website, dashboard, editor, web app screen, component or redesign, and whenever someone says the UI looks generic, boring, AI-generated or like "AI slop", asks for a beautiful, modern or premium design, or wants better UX, even if they never say "design". Puts UX first and looks up what is current. Shows at least three previews to choose from before writing the real code, or goes with its own recommendation if the user prefers.
+description: Design and build web interfaces that look like a real product team made them, by learning from how real products solve the same problem and making deliberate choices of its own instead of falling back on defaults. Use for any landing page, website, dashboard, editor, web app screen, component or redesign, and whenever someone says the UI looks generic, boring, AI-generated or like "AI slop", asks for a beautiful, modern or premium design, or wants better UX, even if they never say "design". This is the main skill and brings in the others by itself when a step needs them (references, brand and logo, pictures, motion, checks). Puts UX first and looks up what is current. Shows at least three previews to choose from before writing the real code, or goes with its own recommendation if the user prefers.
 license: MIT
 compatibility: The scripts need Node 20 or newer and Playwright with Chromium.
 ---
@@ -25,6 +25,19 @@ Never trade a higher one for a lower one. Being different is last on purpose. Th
 
 ## Workflow
 
+This is the main skill. The user never has to name another one: when a step below needs it, open its file, do its part, and come back to the next step here.
+
+| Step | Skill | When |
+| --- | --- | --- |
+| Always | [no-slop](../no-slop/SKILL.md) | Before the first line |
+| 2 | [make-brand](../make-brand/SKILL.md) | There is no logo or brand yet and the user wants one, or asks to change it. Before references and style, because those follow the brand |
+| 3 | [find-ui-references](../find-ui-references/SKILL.md) | Every new page or redesign |
+| 6, 7 | [make-ui-images](../make-ui-images/SKILL.md) | The page needs a picture, object or drawing |
+| 7 | [add-ui-motion](../add-ui-motion/SKILL.md) | Anything moves |
+| 8 | [check-ui](../check-ui/SKILL.md) | Always, before you hand over |
+
+Questions are asked once. What the user answered here counts in the other skills too, and what they decided there (colors, type, idea) is fixed here. If a file is missing because only some skills are installed, say which one and go on without it.
+
 ### 1. Understand the job
 
 Read the code, any `DESIGN.md`, the brand assets and the user's words. Then answer in a sentence each:
@@ -43,8 +56,9 @@ For a new page or a redesign, ask before you design. The user knows things no se
 1. **How to choose:** "Shall I first show you at least three previews to pick from, or go straight ahead with the one I recommend?" Always ask this one, unless they already said it.
 2. **Style:** "Which style do you want?" Offer three made for this app, one of them recommended (an option may combine two styles when that serves the app), plus "you choose", and say that they can also describe their own. Always ask this one too, unless they already said it. How to write the options: [references/style.md](references/style.md), "Offer styles".
 3. **References:** "Which sites or apps should this feel like? Links or screenshots are best. If you have none, I will look for some that fit."
-4. **Limits:** logo, colors, fonts, photos or content that must be used, and anything they dislike.
-5. **Feeling, only if the style does not settle it and it changes the work:** light or dark, how much motion, phone or desktop first.
+4. **Logo, only if the project has none:** "There is no logo yet. Shall I set the name in type for now, or make a real logo or brand first?" Recommend one: type for now when they want the page soon, the brand first when this is a new product that will stay. If they choose the logo or brand, leave the style question out of this message. It is asked after the brand, which settles part of it.
+5. **Limits:** logo, colors, fonts, photos or content that must be used, and anything they dislike.
+6. **Feeling, only if the style does not settle it and it changes the work:** light or dark, how much motion, phone or desktop first.
 
 Then follow the answers:
 
@@ -55,6 +69,8 @@ Then follow the answers:
 | A style from your options | It is decided. Research, previews and the style study stay inside it: compare three good versions of that style, not three other styles |
 | A style in their own words | Same, and their words win over your options. Repeat it in one sentence with what they will see, and go on. Ask one question back only if it could mean two different looks |
 | "You choose" for the style | Use the one you recommended, unless the research or the style study shows a better one. Then say so |
+| "Make a logo" or "make a brand" | Do it now with `make-brand`, from its step 1, with everything you know already. Let them choose a direction and then a drawn one. Come back here with the files and `BRAND.md`, and offer only styles that suit it |
+| "Name in type for now" | Step 6 does that. Mention once at the end that `make-brand` can make a real one |
 | References | Those lead. Measure them first, and search only for what they do not cover |
 | A preference but no references | Search for products that already look and work that way, and show which you picked |
 
@@ -103,7 +119,7 @@ Pages look generic mostly because they have nothing to show. Before styling, col
 - **Real output of the product:** run it, render it, screenshot it. A working piece of the product beats a picture of it.
 - **Real words:** the user's domain, plausible data with uneven lengths, names that fit the audience. Never invent customers, reviews, usage numbers, prices or promises. If a fact is missing, leave the block out and tell the user. Sample data inside a demo or an empty app is fine when the page says it is sample data.
 - **Pictures:** use the `make-ui-images` skill (`../make-ui-images/SKILL.md`) to suggest, find or make them. A page or a main screen without any picture is usually the reason it looks dull. This includes tools.
-- **Logo, favicon and app icon:** use the one they have, untouched. If there is none, set the name in type, say that it is a placeholder, and offer the `make-brand` skill (`../make-brand/SKILL.md`). Use that skill whenever one is made. Never turn the character, the object or the moving thing on the page into a logo on the side.
+- **Logo, favicon and app icon:** use the one they have, untouched. If there is none, set the name in type, and say that it is a placeholder. Whenever one is made or changed, use the `make-brand` skill (`../make-brand/SKILL.md`), favicon and app icons included. Never turn the character, the object or the moving thing on the page into a logo on the side.
 - **Type:** find the fonts yourself, for this style and these words, as "Type" in [references/craft.md](references/craft.md) says. **Icons:** see [references/assets.md](references/assets.md) for free sources and licenses.
 
 ### 7. Build

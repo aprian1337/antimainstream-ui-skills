@@ -11,6 +11,8 @@ compatibility: The script needs Node 20 or newer and Playwright with Chromium.
 
 A brand is what people recognize and expect, before they read a word. A logo is one part of it. A logo with nothing behind it is a sticker, and five nice parts that do not belong together are five stickers. So start with what the product stands for, find one idea, and let every part come from it.
 
+**If you came here from `build-ui`,** do not ask again what the user already answered there. Do the part that is needed, save the files and `BRAND.md`, and go back to the step you left. If you started here and the user wants a page or an app afterwards, go on with [build-ui](../build-ui/SKILL.md): the brand counts as its first answer.
+
 ## How much do they need?
 
 | They ask for | You do |
@@ -19,7 +21,7 @@ A brand is what people recognize and expect, before they read a word. A logo is 
 | A logo | Step 1 in a few lines, then [references/logo.md](references/logo.md): offer directions with a recommendation, draw, and let them choose. Say which colors and type go with it |
 | A favicon, app icon, social image or icon set | The existing brand, then [references/icons.md](references/icons.md) |
 | A page or an app, and a brand exists | Use the brand as it is. Never redraw, recolor or "improve" it without being asked |
-| A page or an app, and there is no brand | Do not invent a symbol on the side. Set the name in well-chosen type, say that it is a placeholder, and offer this skill |
+| A page or an app, and there is no brand | Do not invent a symbol on the side. `build-ui` asks whether they want a real one first. Without a yes, set the name in well-chosen type and say that it is a placeholder |
 
 **A rebrand keeps something.** Find out first what people already recognize, and keep the strongest part of it unless the user wants a clean break.
 

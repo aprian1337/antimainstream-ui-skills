@@ -285,6 +285,8 @@ test("every skill has valid front matter and working links", () => {
     assert.doesNotMatch(text.match(/^description: (.+)$/m)[1], /^[^"']*: /, `${name}: a colon in the description breaks the YAML`);
     for (const target of paths) assert.ok(existsSync(path.join(dir, target)), `${name}: ${target} does not exist`);
   }
+  const main = readFileSync(path.join(root, "skills/build-ui/SKILL.md"), "utf8");
+  for (const name of readdirSync(path.join(root, "skills"))) if (name !== "build-ui") assert.ok(main.includes(`](../${name}/SKILL.md) |`), `build-ui does not say when to use ${name}`);
   const copies = ["build-ui", "check-ui", "find-ui-references", "make-ui-images", "make-brand"].map((s) => readFileSync(path.join(root, `skills/${s}/scripts/browser.mjs`), "utf8"));
   assert.equal(new Set(copies).size, 1, "the copies of browser.mjs differ");
 });

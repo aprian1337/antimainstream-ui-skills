@@ -4,6 +4,7 @@
 
 - Much bigger library: 603 worlds (was 114), 100 products (40), 89 kinds of product (66), 80 layouts (24), 80 twists (20), 316 free fonts (54) and 61 galleries (20).
 - New wild layer: 2,187 references known by name, kind and Wikipedia link. Every brief hands out three, and `search --in wild` finds them.
+- `build-ui` is the main skill and says at which step it brings in each of the others. It asks about a missing logo before the style, because the style follows the brand.
 - New skill `make-brand`: what the product stands for, one idea, and then logo, color, type, shape, pictures, words, motion and icons as one system. Logos start from research and a reason, in black, and are tested small before any color or motion. You get three directions with a recommendation before drawing, or describe your own, and choose again from the drawn ones. `logo-sheet` shows drafts where they will be seen and makes the favicon set. Pages without a logo get the name in type, not a symbol made up on the side.
 - `build-ui` asks which style you want before it designs: three made for your app, mixed styles included, with one recommended, "you choose", or your own description. What you pick is kept through research, previews and checks.
 - The agent now finds the style and the fonts itself and opens the library only afterwards. `library.mjs brief` no longer names a palette or fonts, and `craft.md` says how to find a font that fits: style first, then real candidates over the real page.
