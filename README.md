@@ -116,7 +116,7 @@ It needs no packages and no network.
 npx skills add aprian1337/antimainstream-ui-skills
 ```
 
-Take all six skills, because they refer to each other.
+Take all seven skills, because they refer to each other.
 
 **As a Claude Code plugin**
 
@@ -177,6 +177,7 @@ The library, the references and the numbers in the skills are suggestions. Refer
 | [`build-ui`](skills/build-ui/SKILL.md) | The whole job, from questions to handing over. Start here |
 | [`find-ui-references`](skills/find-ui-references/SKILL.md) | The library, a script that measures live sites, and how to turn both into things you can build |
 | [`make-ui-images`](skills/make-ui-images/SKILL.md) | Suggests pictures that fit, finds free ones and keeps the credits, or renders 3D objects from code |
+| [`make-brand`](skills/make-brand/SKILL.md) | A brand from one idea: what it stands for, logo, colors, type, voice, favicon, app icon and icons, tested small and in one color |
 | [`add-ui-motion`](skills/add-ui-motion/SKILL.md) | Motion that explains something and does not crash phones, with code |
 | [`check-ui`](skills/check-ui/SKILL.md) | Tests the page in a real browser, then compares it with the references |
 | [`no-slop`](skills/no-slop/SKILL.md) | The rules against filler that the other five read first |
@@ -198,6 +199,9 @@ node skills/check-ui/scripts/check-page.mjs http://localhost:3000 --dark ".dark"
 
 # The same question for your code and DESIGN.md, without a browser
 node skills/check-ui/scripts/scan-source.mjs src
+
+# Logo drafts at 16px, in one color, on dark tabs and as app icons. Add --export to make the favicon files
+node skills/make-brand/scripts/logo-sheet.mjs a.svg b.svg c.svg
 
 # At least three design options in one picture, and in one page to try them
 node skills/build-ui/scripts/preview-options.mjs a.html b.html c.html --recommend 2

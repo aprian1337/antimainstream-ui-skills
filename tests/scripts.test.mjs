@@ -16,6 +16,7 @@ const render = path.join(root, "skills/make-ui-images/scripts/render-object.mjs"
 const findImages = path.join(root, "skills/make-ui-images/scripts/find-images.mjs");
 const preview = path.join(root, "skills/build-ui/scripts/preview-options.mjs");
 const library = path.join(root, "skills/find-ui-references/scripts/library.mjs");
+const logo = path.join(root, "skills/make-brand/scripts/logo-sheet.mjs");
 const slop = path.join(root, "tests/fixtures/slop.html");
 const tide = path.join(root, "examples/tide-table");
 const temp = () => mkdtempSync(path.join(os.tmpdir(), "antimainstream-ui-skills-"));
@@ -247,6 +248,32 @@ test("design options are shown side by side, and bad ones are named", async () =
   assert.equal((await run(preview, ["red.html", "dark.html"], cwd)).code, 2);
 });
 
+test("logo drafts are tested small and become icon files", async () => {
+  const cwd = temp();
+  const svg = (name, inside) => writeFileSync(path.join(cwd, name), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${inside}</svg>`);
+  svg("good.svg", '<path fill="#e4572e" d="M8 8h48v48H32V32H8z"/>');
+  svg("black.svg", '<circle cx="32" cy="32" r="30" fill="#1c1c1c"/>');
+  svg("half.svg", '<path fill="#14213d" d="M0 0h20v64H0z"/><path fill="#ff4b2b" d="M30 0h30v30H30z"/>');
+  svg("bad.svg", '<text y="40">Hi</text><circle r="9"><animate attributeName="r" to="3" dur="1s"/></circle>');
+  const first = await run(logo, ["good.svg", "black.svg", "half.svg"], cwd);
+  assert.equal(first.code, 0, first.stderr);
+  assert.match(first.stdout, /good\.svg: nothing will break/);
+  assert.match(first.stdout, /almost vanishes on a dark tab/);
+  assert.match(first.stdout, /half\.svg:\s+look: it loses a part of itself on a dark tab/);
+  assert.ok(existsSync(path.join(cwd, ".ui/logo/sheet.png")));
+  const bad = await run(logo, ["bad.svg", "--export", "no", "--background", "#fff"], cwd);
+  assert.equal(bad.code, 1);
+  assert.match(bad.stdout, /<text>[\s\S]*moves/);
+  assert.ok(!existsSync(path.join(cwd, "no")));
+  const made = await run(logo, ["good.svg", "--export", "public", "--background", "#ffffff", "--name", "Good"], cwd);
+  assert.equal(made.code, 0, made.stderr);
+  const width = (file, at = 16) => readFileSync(path.join(cwd, "public", file)).readUInt32BE(at);
+  assert.deepEqual(["apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-mask-512.png"].map((f) => width(f)), [180, 192, 512, 512]);
+  assert.equal(width("favicon.ico", 22 + 16), 32);
+  assert.equal(JSON.parse(readFileSync(path.join(cwd, "public/site.webmanifest"), "utf8")).icons.length, 3);
+  assert.equal((await run(logo, ["good.svg", "--export", "x"], cwd)).code, 2);
+});
+
 test("every skill has valid front matter and working links", () => {
   for (const name of readdirSync(path.join(root, "skills"))) {
     const dir = path.join(root, "skills", name);
@@ -254,9 +281,10 @@ test("every skill has valid front matter and working links", () => {
     assert.equal(text.match(/^name: (.+)$/m)[1], name);
     assert.ok(text.match(/^description: (.+)$/m)[1].length <= 1024, `${name}: description too long`);
     const paths = [...text.matchAll(/\]\((?!https?:)([^)#]+)/g), ...text.matchAll(/`(\.\.\/[^`]+)`/g)].map((m) => m[1]);
+    assert.doesNotMatch(text.match(/^description: (.+)$/m)[1], /^[^"']*: /, `${name}: a colon in the description breaks the YAML`);
     for (const target of paths) assert.ok(existsSync(path.join(dir, target)), `${name}: ${target} does not exist`);
   }
-  const copies = ["build-ui", "check-ui", "find-ui-references", "make-ui-images"].map((s) => readFileSync(path.join(root, `skills/${s}/scripts/browser.mjs`), "utf8"));
+  const copies = ["build-ui", "check-ui", "find-ui-references", "make-ui-images", "make-brand"].map((s) => readFileSync(path.join(root, `skills/${s}/scripts/browser.mjs`), "utf8"));
   assert.equal(new Set(copies).size, 1, "the copies of browser.mjs differ");
 });
 

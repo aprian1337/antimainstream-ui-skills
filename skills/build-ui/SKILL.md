@@ -103,6 +103,7 @@ Pages look generic mostly because they have nothing to show. Before styling, col
 - **Real output of the product:** run it, render it, screenshot it. A working piece of the product beats a picture of it.
 - **Real words:** the user's domain, plausible data with uneven lengths, names that fit the audience. Never invent customers, reviews, usage numbers, prices or promises. If a fact is missing, leave the block out and tell the user. Sample data inside a demo or an empty app is fine when the page says it is sample data.
 - **Pictures:** use the `make-ui-images` skill (`../make-ui-images/SKILL.md`) to suggest, find or make them. A page or a main screen without any picture is usually the reason it looks dull. This includes tools.
+- **Logo, favicon and app icon:** use the one they have, untouched. If there is none, set the name in type, say that it is a placeholder, and offer the `make-brand` skill (`../make-brand/SKILL.md`). Use that skill whenever one is made. Never turn the character, the object or the moving thing on the page into a logo on the side.
 - **Type:** find the fonts yourself, for this style and these words, as "Type" in [references/craft.md](references/craft.md) says. **Icons:** see [references/assets.md](references/assets.md) for free sources and licenses.
 
 ### 7. Build
