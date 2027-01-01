@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Shows logo drafts where they will really be seen, and makes the favicon and app icon files.
 //
-//   node logo-sheet.mjs a.svg b.svg c.svg [--out .ui/logo]
+//   node logo-sheet.mjs a.svg b.svg c.svg [--recommend 2] [--label Recommended] [--out .ui/logo]
 //   node logo-sheet.mjs mark.svg --export public --background "#0b5d4e" --name "Product" [--small mark-small.svg]
 //
 // Exit code: 0 nothing will break, 1 something will, 2 could not run.
@@ -9,13 +9,15 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import path from "node:path";
 import { launchBrowser, parseArgs } from "./browser.mjs";
 
-const { options, positional: files } = parseArgs(process.argv.slice(2), { values: ["out", "export", "background", "name", "small"] });
+const { options, positional: files } = parseArgs(process.argv.slice(2), { values: ["out", "recommend", "label", "export", "background", "name", "small"] });
 const stop = (message) => {
-  console.error(`${message}\nUsage: node logo-sheet.mjs <a.svg> [b.svg ...] [--out folder]\n       node logo-sheet.mjs <mark.svg> --export <folder> --background <color> --name <product> [--small <small.svg>]`);
+  console.error(`${message}\nUsage: node logo-sheet.mjs <a.svg> [b.svg ...] [--recommend 2] [--label Recommended] [--out folder]\n       node logo-sheet.mjs <mark.svg> --export <folder> --background <color> --name <product> [--small <small.svg>]`);
   process.exit(2);
 };
 if (!files.length || files.length > 6) stop("Give one to six SVG files.");
 for (const file of [...files, ...(options.small ? [options.small] : [])]) if (!existsSync(file) || !/\.svg$/i.test(file)) stop(`${file} is not an SVG file that exists.`);
+const recommended = options.recommend === undefined ? 0 : Number(options.recommend);
+if (options.recommend !== undefined && !(Number.isInteger(recommended) && recommended >= 1 && recommended <= files.length)) stop(`--recommend must be a number from 1 to ${files.length}.`);
 if (options.export && files.length > 1) stop("Export one logo at a time.");
 if (options.export && !options.background) stop("--export needs --background, because phones fill an empty background with a color you did not choose.");
 
@@ -84,13 +86,13 @@ for (const logo of logos) {
 const img = (src, size, style = "") => `<img src="${src}" style="width:${size}px;height:${size}px;object-fit:contain;${style}">`;
 const tab = (logo, dark) => `<div class="tab ${dark ? "dark" : ""}">${[16, 32].map((s) => `<span>${img(logo.src, s)}${escape(logo.name)}</span>`).join("")}</div>`;
 const background = options.background ?? "#ffffff";
-const rows = logos.map((logo, i) => `<section><h2>${i + 1}. ${escape(logo.name)}</h2><div class="row">
+const rows = logos.map((logo, i) => `<section><h2>${i + 1}. ${escape(logo.name)}${i + 1 === recommended ? ` <b>${escape(options.label ?? "Recommended")}</b>` : ""}</h2><div class="row">
   <div>${img(logo.src, 220)}</div><div>${img(logo.src, 110, "filter:grayscale(1)")}</div>
   <div>${img(logo.src, 110, "filter:brightness(0)")}</div><div class="black">${img(logo.src, 110, "filter:brightness(0) invert(1)")}</div>
   <div class="tabs">${tab(logo, false)}${tab(logo, true)}</div>
   <div class="apps"><i style="background:${escape(background)}">${img(logo.src, 76)}</i><i style="background:${escape(background)};border-radius:50%">${img(logo.src, 64)}</i></div></div></section>`).join("");
 await page.setContent(`<!doctype html><title>Logos</title><style>
-body{margin:0;padding:28px;background:#fff;color:#111;font:14px/1.3 system-ui,sans-serif;width:1444px;box-sizing:border-box}h2{font-size:16px;margin:0 0 8px}
+body{margin:0;padding:28px;background:#fff;color:#111;font:14px/1.3 system-ui,sans-serif;width:1444px;box-sizing:border-box}h2{font-size:20px;margin:0 0 8px}h2 b{background:#111;color:#fff;font-size:14px;padding:4px 9px;margin-left:8px}
 .head,.row{display:grid;grid-template-columns:270px 150px 150px 170px 350px 1fr;align-items:center}.head{color:#555;margin-bottom:16px}section{margin-bottom:26px}
 .black{background:#000;display:grid;place-items:center;width:150px;height:150px}.tab{background:#e9ebee;padding:10px 14px;display:flex;gap:18px;margin:6px 0;border-radius:8px}.tab.dark{background:#202124;color:#eee}
 .tab span{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;max-width:130px}.tabs{padding-right:24px}.apps{display:flex;gap:18px}.apps i{width:110px;height:110px;border-radius:25px;display:grid;place-items:center;box-shadow:0 0 0 1px #0002}</style>

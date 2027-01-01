@@ -255,7 +255,7 @@ test("logo drafts are tested small and become icon files", async () => {
   svg("black.svg", '<circle cx="32" cy="32" r="30" fill="#1c1c1c"/>');
   svg("half.svg", '<path fill="#14213d" d="M0 0h20v64H0z"/><path fill="#ff4b2b" d="M30 0h30v30H30z"/>');
   svg("bad.svg", '<text y="40">Hi</text><circle r="9"><animate attributeName="r" to="3" dur="1s"/></circle>');
-  const first = await run(logo, ["good.svg", "black.svg", "half.svg"], cwd);
+  const first = await run(logo, ["good.svg", "black.svg", "half.svg", "--recommend", "1", "--label", "Rekomendasi"], cwd);
   assert.equal(first.code, 0, first.stderr);
   assert.match(first.stdout, /good\.svg: nothing will break/);
   assert.match(first.stdout, /almost vanishes on a dark tab/);
@@ -272,6 +272,7 @@ test("logo drafts are tested small and become icon files", async () => {
   assert.equal(width("favicon.ico", 22 + 16), 32);
   assert.equal(JSON.parse(readFileSync(path.join(cwd, "public/site.webmanifest"), "utf8")).icons.length, 3);
   assert.equal((await run(logo, ["good.svg", "--export", "x"], cwd)).code, 2);
+  assert.equal((await run(logo, ["good.svg", "--recommend", "4"], cwd)).code, 2);
 });
 
 test("every skill has valid front matter and working links", () => {

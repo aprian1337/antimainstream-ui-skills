@@ -16,7 +16,7 @@ A brand is what people recognize and expect, before they read a word. A logo is 
 | They ask for | You do |
 | --- | --- |
 | "Branding", "identity", "rebrand", or a new product with nothing yet | Everything on this page |
-| A logo | Steps 1 and 2 in a few lines, then [references/logo.md](references/logo.md). Say which colors and type go with it |
+| A logo | Step 1 in a few lines, then [references/logo.md](references/logo.md): offer directions with a recommendation, draw, and let them choose. Say which colors and type go with it |
 | A favicon, app icon, social image or icon set | The existing brand, then [references/icons.md](references/icons.md) |
 | A page or an app, and a brand exists | Use the brand as it is. Never redraw, recolor or "improve" it without being asked |
 | A page or an app, and there is no brand | Do not invent a symbol on the side. Set the name in well-chosen type, say that it is a placeholder, and offer this skill |

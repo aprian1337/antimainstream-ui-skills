@@ -48,7 +48,7 @@ Then drop ideas by these questions:
 
 It does not have to picture the product. A hint of what you sell usually helps people who have never heard of you, above all a small new brand. A name that will sell many different things, or a subject people would rather not see, does better with an abstract mark or the name alone. Choose on purpose and say which.
 
-Pick the kind that suits the idea:
+The kinds of logo, and when each is good:
 
 | Kind | Good when |
 | --- | --- |
@@ -59,7 +59,36 @@ Pick the kind that suits the idea:
 | A character | A person or animal really is the brand, and someone will draw it again and again. Needs a simple head that works at 16px |
 | Name and symbol together | You need both, and the symbol will be used alone |
 
-## 3. Draw
+## 3. Ask which direction
+
+Before you draw, offer three directions in one message, unless the user already said what they want. Everything in their language and their tone, also the names and the word "recommended".
+
+- **Make them from your ideas for this product,** one sentence each: what people will see and why it fits. "Wordmark, symbol or mascot?" alone is a menu from a textbook, and nobody can picture it.
+- **Let them differ in idea and in kind,** for example the name with one special letter, a picture and an abstract shape. An option may combine two when each has its job.
+- **Recommend one** and put it first, with a reason from the product. Say what another one does better.
+- **Always leave two ways out:** "you choose", and describing their own, with a sketch, a link or a logo they like. Say so in the question. If the question tool has its own free text field, that is the second one.
+
+Example, for a cinema with ninety seats called Ninety:
+
+> Which direction for the logo? Pick one, mix them, or describe your own. A sketch or a logo you like helps too.
+>
+> 1. **A seat that folds down (my recommendation).** A seat opens by ninety degrees, so the name and the cinema are in one simple shape. Works tiny, in a tab and on a ticket.
+> 2. **The name itself.** "Ninety" in heavy letters, and the i is an empty seat. People learn the name fastest, but it needs a second, smaller sign for the app icon.
+> 3. **The 9 as a sign.** One strong number for the door and the app. The boldest, and it says the least about film.
+> 4. **You choose.** I go with 1, unless another one turns out better when drawn.
+
+What they answer leads the drawing:
+
+| Answer | You do |
+| --- | --- |
+| One direction | Draw three good versions of it, not three other ideas |
+| A mix | Draw the mix. If the two fight, say so and show the nearest one that works |
+| Their own description | It wins. Repeat it in one sentence and draw three versions. If it is a stock symbol or too close to a known logo, say so once, and show a version that solves it |
+| "You choose" | Draw the three directions and recommend one from the result |
+
+Nobody there to answer? Draw all three, take your recommendation and say so.
+
+## 4. Draw
 
 - **Black on white first.** Color, gradient, light and motion come after the shape works. What works in black gets better in color, and not the other way round.
 - **Few shapes.** Try to say it with one to four. Take parts away until it breaks, then put the last one back.
@@ -69,12 +98,12 @@ Pick the kind that suits the idea:
 - **Turn text into paths** in the final file. `<text>` shows another font on another computer.
 - **Color:** one main color, seldom more than two. Pick one that the neighbors do not share. Depth and gradients are fine today if the flat version is the same mark.
 
-Draw at least three ideas this far, not one idea in three variations. Each is one SVG with a `viewBox`, the symbol close to square.
+Draw at least three this far, as the answer in step 3 says. Each is one SVG with a `viewBox`, the symbol close to square.
 
-## 4. Test by looking
+## 5. Test by looking
 
 ```bash
-node <this skill>/scripts/logo-sheet.mjs a.svg b.svg c.svg
+node <this skill>/scripts/logo-sheet.mjs a.svg b.svg c.svg --recommend 1 --label "Recommended"
 ```
 
 It writes `.ui/logo/sheet.png`: each one large, in gray, as a black and a white silhouette, in a light and a dark browser tab at 16 and 32px, and in a round and a rounded app icon. It also reports what will break: text that is not a path, motion, filters, embedded photos, too many shapes, and marks that vanish on light or dark. Open the picture. Then ask:
@@ -89,13 +118,13 @@ It writes `.ui/logo/sheet.png`: each one large, in gray, as a black and a white 
 
 None passes? Go back to the ideas. Polishing a weak one does not help.
 
-## 5. Let them choose
+## 6. Let them choose
 
-Show three, in black, in color, at 16px, and in use on the real page. For each, one sentence: "It is a ___, because ___", and what it is weak at. Recommend one. Always offer "none of these". If nobody can answer, take your recommendation and say so.
+Directions in words are not enough to decide. Show the drawn options in one picture: `sheet.png` has them numbered, with your recommendation marked (`--label` takes the word in the user's language), in one color, in a tab and as an app icon. Add each one in use on the real page. For each, one sentence: "It is a ___, because ___", and what it is weak at. Recommend one. Ask for a number, and offer "mix them", "change something" and "none of these". After their answer, do one round of changes, show it again beside the one before, and only then make the files. If nobody can answer, take your recommendation and say so.
 
 Use the language the user writes in, and no grand words. If it needs a paragraph, the idea is missing.
 
-## 6. Deliver
+## 7. Deliver
 
 Put these in the project:
 
